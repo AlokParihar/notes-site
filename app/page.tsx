@@ -3,7 +3,7 @@ import { getSemesters } from "@/lib/subjects";
 import { getEntriesForSubject, KIND_ORDER, type EntryKind } from "@/lib/content";
 import { getTrackerInfo } from "@/lib/progress";
 import ProgressLine from "./progress-line";
-import { MILE_URL } from "@/lib/links";
+import { MILE_URL, POD_URL } from "@/lib/links";
 
 // Short labels for the one-line "what's inside" summary under each subject.
 const SHORT_LABELS: Partial<Record<EntryKind, string>> = {
@@ -168,12 +168,33 @@ export default function Home() {
             ↗
           </span>
         </a>
+        <a
+          href={POD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative flex items-center gap-6 py-6 border-t border-[var(--rule)] hover:border-t-[var(--accent-dim)] transition-colors"
+        >
+          <span className="font-mono text-sm shrink-0 w-20" style={{ color: "#8fb8a8" }}>
+            0xE010
+          </span>
+          <div className="flex-1 min-w-0">
+            <h2 className="font-mono text-lg md:text-xl font-medium text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+              POD portal
+            </h2>
+            <p className="text-sm text-[var(--ink-dim)] mt-1">
+              SISTec&apos;s POD, opens in a new tab.
+            </p>
+          </div>
+          <span className="text-[var(--label)] group-hover:text-[var(--accent)] group-hover:translate-x-1 transition-all">
+            ↗
+          </span>
+        </a>
         <div className="border-t border-[var(--rule)]" />
       </section>
 
       <footer className="max-w-5xl mx-auto px-6 pt-10 pb-4">
         <p className="text-xs font-mono text-[var(--label)]">
-          compiled with love by Alok.
+          compiled with love.
         </p>
       </footer>
     </main>

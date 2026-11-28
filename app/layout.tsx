@@ -10,7 +10,7 @@ import "./globals.css";
 import GoatCounter from "./goatcounter";
 import MusicDisc from "./music-disc";
 import { YOUTUBE_PLAYLIST, getPlaylistId } from "@/lib/music";
-import { MILE_URL } from "@/lib/links";
+import { MILE_URL, POD_URL } from "@/lib/links";
 
 const SITE_URL = "https://notes-site-theta.vercel.app";
 const SITE_NAME = "The Inner Sanctum";
@@ -46,17 +46,28 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body className="min-h-full flex flex-col">
-        <div className="w-full max-w-5xl mx-auto px-6 pt-4 flex items-center gap-3">
-          {/* Top left: quick way to the college portal (opens in a new tab) */}
-          <a
-            href={MILE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 text-xs font-mono text-[var(--accent)] border border-[var(--rule-bright)] rounded px-3 py-1.5 hover:border-[var(--accent)] transition-colors"
-          >
-            MILE ↗
-          </a>
-          <div className="flex flex-1 min-w-0 items-center justify-end gap-3">
+        <div className="w-full max-w-5xl mx-auto px-6 pt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+          {/* Top left: quick ways to the college portals (open in a new tab) */}
+          <div className="flex items-center gap-2">
+            <a
+              href={MILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 text-xs font-mono text-[var(--accent)] border border-[var(--rule-bright)] rounded px-3 py-1.5 hover:border-[var(--accent)] transition-colors"
+            >
+              MILE ↗
+            </a>
+            <a
+              href={POD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 text-xs font-mono text-[var(--accent)] border border-[var(--rule-bright)] rounded px-3 py-1.5 hover:border-[var(--accent)] transition-colors"
+            >
+              POD ↗
+            </a>
+          </div>
+          {/* Wraps under the portal buttons on narrow phones */}
+          <div className="flex flex-1 min-w-[13rem] items-center justify-end gap-3">
             {/* Plain GET form: works even before JavaScript loads. */}
             <form action="/search" method="get" role="search" className="flex-1 min-w-0 sm:flex-none">
               <input
@@ -92,6 +103,15 @@ export default function RootLayout({
               className="text-[var(--amber)] hover:underline"
             >
               MILE portal ↗
+            </a>
+            {" · "}
+            <a
+              href={POD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--amber)] hover:underline"
+            >
+              POD portal ↗
             </a>
             {" · "}
             Found a mistake or want something added?{" "}
