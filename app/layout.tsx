@@ -53,7 +53,7 @@ export default function RootLayout({
               href={MILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-xs font-mono text-[var(--accent)] border border-[var(--rule-bright)] rounded px-3 py-1.5 hover:border-[var(--accent)] transition-colors"
+              className="sticker shrink-0 text-sm font-bold bg-[var(--sage)] text-[var(--on-color)] rounded-xl px-3.5 py-1.5"
             >
               MILE ↗
             </a>
@@ -61,7 +61,7 @@ export default function RootLayout({
               href={POD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-xs font-mono text-[var(--accent)] border border-[var(--rule-bright)] rounded px-3 py-1.5 hover:border-[var(--accent)] transition-colors"
+              className="sticker shrink-0 text-sm font-bold bg-[var(--mauve)] text-[var(--on-color)] rounded-xl px-3.5 py-1.5"
             >
               POD ↗
             </a>
@@ -75,14 +75,14 @@ export default function RootLayout({
                 name="q"
                 placeholder="search…"
                 aria-label="Search the site"
-                className="w-full min-w-0 sm:w-56 bg-transparent border border-[var(--rule-bright)] rounded px-3 py-1.5 text-xs font-mono text-[var(--ink)] placeholder:text-[var(--label)] focus:outline-none focus:border-[var(--amber)]"
+                className="w-full min-w-0 sm:w-60 bg-[var(--bg-raised)] border-2 border-[var(--rule-bright)] rounded-xl px-3.5 py-1.5 text-sm text-[var(--ink)] placeholder:text-[var(--label)] focus:outline-none focus:border-[var(--amber)]"
               />
             </form>
             <a
               href={FEEDBACK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 text-xs font-mono text-[var(--amber)] border border-[var(--rule-bright)] rounded px-3 py-1.5 hover:border-[var(--amber)] transition-colors"
+              className="sticker shrink-0 text-sm font-bold bg-[#2a2e37] text-[var(--ink)] rounded-xl px-3.5 py-1.5"
             >
               give feedback ↗
             </a>
@@ -92,7 +92,7 @@ export default function RootLayout({
         <GoatCounter />
         <MusicDisc />
         <footer className="w-full max-w-5xl mx-auto px-6 py-6 mt-auto border-t border-[var(--rule)]">
-          <p className="text-xs font-mono text-[var(--label)]">
+          <p className="text-xs leading-relaxed text-[var(--label)]">
             Anonymous visit counts, no cookies.{" "}
             {getPlaylistId(YOUTUBE_PLAYLIST) &&
               "If you press play on the music, YouTube's player loads and may set its own. "}
