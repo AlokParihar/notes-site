@@ -18,7 +18,7 @@ export default function ProgressLine({
   const count = Math.min(done.length, total);
   if (count === 0 || total === 0) return null;
   return (
-    <p className="text-xs font-mono text-[var(--accent)] mt-1">
+    <p className="text-xs font-bold text-[var(--on-color)] mt-1">
       revised {count} / {total} important questions
     </p>
   );
