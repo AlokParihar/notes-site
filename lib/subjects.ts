@@ -3,6 +3,11 @@
 // address = the "memory segment" label shown in the nav (keep it short, hex-style)
 // semester = groups subjects together on the homepage
 
+// The semester the homepage opens on. Change this number when you move up a sem.
+export const CURRENT_SEMESTER = 3;
+// Semester buttons shown on the homepage (even if one has no subjects yet).
+export const ALL_SEMESTERS = [1, 2, 3, 4, 5];
+
 export type Subject = {
   slug: string;
   name: string;

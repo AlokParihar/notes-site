@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getSemesters } from "@/lib/subjects";
+import { getSemesters, ALL_SEMESTERS, CURRENT_SEMESTER } from "@/lib/subjects";
 import { getEntriesForSubject, KIND_ORDER, type EntryKind } from "@/lib/content";
 import { getTrackerInfo } from "@/lib/progress";
-import ProgressLine from "./progress-line";
+import SemesterTabs, { type SemesterData } from "./semester-tabs";
 import { MILE_URL, POD_URL } from "@/lib/links";
 
 // Short labels for the one-line "what's inside" summary under each subject.
@@ -13,23 +13,39 @@ const SHORT_LABELS: Partial<Record<EntryKind, string>> = {
   books: "Books",
 };
 
-// Tile colours come from the CSS variables in globals.css.
-// Subject number 0 gets blue, number 1 gets ochre, and so on, then it loops.
-const TILE_COLOURS = [
-  "var(--blue)",
-  "var(--ochre)",
-  "var(--sage)",
-  "var(--mauve)",
-  "var(--terra)",
-];
-
 // Example searches. Plain suggestions, not usage data.
 const TRY_SEARCHING = ["AVL rotation", "pigeonhole principle", "encapsulation", "flip flop"];
 
 export default function Home() {
   const semesters = getSemesters();
-  // One running list of every subject, so colours don't repeat between semesters.
-  const allSlugs = semesters.flatMap((s) => s.subjects.map((x) => x.slug));
+
+  // Turn each subject into plain data for the semester buttons (see semester-tabs.tsx).
+  const data: SemesterData[] = ALL_SEMESTERS.map((semester) => {
+    const subjects = semesters.find((s) => s.semester === semester)?.subjects ?? [];
+    return {
+      semester,
+      tiles: subjects.map((subject) => {
+        const entries = getEntriesForSubject(subject.slug);
+        // Build a list like ["Syllabus", "PYQs", "2 notes"] from what exists.
+        const inside = KIND_ORDER.flatMap((kind) => {
+          const count = entries.filter((e) => e.kind === kind).length;
+          if (count === 0) return [];
+          if (kind === "notes") {
+            return [`${count} ${count === 1 ? "note" : "notes"}`];
+          }
+          return [SHORT_LABELS[kind] ?? kind];
+        });
+        return {
+          slug: subject.slug,
+          name: subject.name,
+          code: subject.code ?? "",
+          description: subject.description,
+          inside: inside.join(" · "),
+          tracker: getTrackerInfo(subject.slug),
+        };
+      }),
+    };
+  });
 
   return (
     <main className="flex-1 relative">
@@ -83,69 +99,7 @@ export default function Home() {
         </div>
       </header>
 
-      {/* ---------- Subjects, grouped by semester ---------- */}
-      {semesters.map(({ semester, subjects }) => (
-        <section key={semester} className="max-w-5xl mx-auto px-6 py-10">
-          <h2 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-[var(--ink)]">
-            Semester {semester}
-          </h2>
-
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {subjects.map((subject) => {
-              const entries = getEntriesForSubject(subject.slug);
-              // Build a list like ["Syllabus", "PYQs", "2 notes"] from what exists.
-              const inside = KIND_ORDER.flatMap((kind) => {
-                const count = entries.filter((e) => e.kind === kind).length;
-                if (count === 0) return [];
-                if (kind === "notes") {
-                  return [`${count} ${count === 1 ? "note" : "notes"}`];
-                }
-                return [SHORT_LABELS[kind] ?? kind];
-              });
-
-              const tracker = getTrackerInfo(subject.slug);
-
-              return (
-                <Link
-                  key={subject.slug}
-                  href={`/${subject.slug}`}
-                  className="sticker flex flex-col min-h-[240px] rounded-[22px] p-5 text-[var(--on-color)]"
-                  style={{ background: TILE_COLOURS[allSlugs.indexOf(subject.slug) % TILE_COLOURS.length] }}
-                >
-                  <span className="text-3xl font-bold tracking-tight">
-                    {subject.code ?? "Notes"}
-                  </span>
-                  <span className="mt-6 text-xl font-bold leading-tight">
-                    {subject.name}
-                  </span>
-                  <span className="mt-2 text-sm leading-snug">
-                    {subject.description}
-                  </span>
-                  <span className="mt-auto pt-4 text-xs font-bold">
-                    {inside.length > 0 ? inside.join(" · ") : "nothing loaded yet"}
-                  </span>
-                  {tracker && (
-                    <ProgressLine
-                      subjectSlug={subject.slug}
-                      slug={tracker.slug}
-                      total={tracker.total}
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      ))}
-
-      {semesters.length === 0 && (
-        <section className="max-w-5xl mx-auto px-6 py-10">
-          <p className="text-[var(--ink-dim)] text-sm">
-            No subjects yet — add one in{" "}
-            <code className="text-[var(--amber)]">lib/subjects.ts</code>.
-          </p>
-        </section>
-      )}
+      <SemesterTabs data={data} initial={CURRENT_SEMESTER} />
 
       {/* ---------- Archive + College ---------- */}
       <section className="max-w-5xl mx-auto px-6 py-10 grid gap-6 md:grid-cols-2">
