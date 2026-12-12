@@ -132,7 +132,7 @@ export default function SearchClient() {
 
   return (
     <div>
-      <form onSubmit={submit} role="search" className="flex gap-2">
+      <form onSubmit={submit} role="search" className="flex gap-3">
         <input
           type="search"
           name="q"
@@ -142,11 +142,11 @@ export default function SearchClient() {
           placeholder="Search notes, PYQs, questions…"
           aria-label="Search"
           autoFocus
-          className="flex-1 min-w-0 bg-transparent border border-[var(--rule-bright)] rounded px-3 py-2 text-sm font-mono text-[var(--ink)] placeholder:text-[var(--label)] focus:outline-none focus:border-[var(--amber)]"
+          className="flex-1 min-w-0 rounded-2xl border-[2.5px] border-[var(--rule-bright)] bg-[var(--bg-raised)] px-4 py-3 text-base text-[var(--ink)] placeholder:text-[var(--label)] focus:outline-none focus:border-[var(--amber)]"
         />
         <button
           type="submit"
-          className="text-xs font-mono text-[var(--amber)] border border-[var(--rule-bright)] rounded px-4 hover:border-[var(--amber)] transition-colors"
+          className="sticker cursor-pointer rounded-2xl bg-[#cfc8b6] px-6 py-3 font-bold text-[var(--on-color)]"
         >
           search
         </button>
@@ -174,18 +174,18 @@ export default function SearchClient() {
         )}
         {results.length > 0 && (
           <>
-            <p className="text-xs font-mono text-[var(--label)] mb-2">
+            <p className="text-sm font-semibold text-[var(--label)] mb-3">
               {results.length === MAX_RESULTS ? `top ${MAX_RESULTS}` : results.length}{" "}
               {results.length === 1 ? "page" : "pages"}
             </p>
-            <ul className="flex flex-col">
+            <ul className="flex flex-col gap-3">
               {results.map(({ record, snippet }) => (
-                <li key={record.url} className="border-t border-[var(--rule)]">
-                  <Link href={record.url} className="group block py-4">
-                    <span className="block text-xs font-mono text-[var(--label)]">
+                <li key={record.url}>
+                  <Link href={record.url} className="group block rounded-2xl border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-4 transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]">
+                    <span className="block text-xs font-semibold text-[var(--label)]">
                       {record.section}
                     </span>
-                    <span className="block font-mono text-base text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors mt-1">
+                    <span className="block text-lg font-bold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors mt-1">
                       <Highlight text={record.title} words={words} />
                     </span>
                     <span className="block text-sm text-[var(--ink-dim)] mt-1 leading-relaxed">
@@ -194,7 +194,6 @@ export default function SearchClient() {
                   </Link>
                 </li>
               ))}
-              <li className="border-t border-[var(--rule)]" />
             </ul>
           </>
         )}

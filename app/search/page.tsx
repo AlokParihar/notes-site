@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BackPill } from "../ui";
 import { Suspense } from "react";
 import SearchClient from "./search-client";
 
@@ -11,13 +11,10 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   return (
     <main className="flex-1 max-w-5xl w-full mx-auto px-6 pt-10 pb-16">
-      <Link
-        href="/"
-        className="text-xs font-mono text-[var(--label)] hover:text-[var(--accent)]"
-      >
-        ← home
-      </Link>
-      <div className="address-tag mt-6 mb-3">SEARCH</div>
+      <BackPill href="/">← Home</BackPill>
+      <h1 className="mt-6 mb-5 text-3xl md:text-5xl font-bold tracking-tight text-[var(--ink)]">
+        Search
+      </h1>
       <Suspense fallback={<p className="text-sm text-[var(--ink-dim)]">Loading…</p>}>
         <SearchClient />
       </Suspense>

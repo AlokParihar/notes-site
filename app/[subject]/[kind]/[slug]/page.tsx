@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSubject } from "@/lib/subjects";
+import { getSubject, getTileColour } from "@/lib/subjects";
+import { BackPill } from "../../../ui";
 import { getEntry, getAllEntryMeta, EntryKind, KIND_LABELS, KIND_ORDER } from "@/lib/content";
 import { countTrackable, isTrackablePage } from "@/lib/progress";
 import { progressKey } from "@/lib/progress-key";
@@ -53,55 +54,40 @@ export default async function EntryPage({
 
   return (
     <main className="flex-1 relative">
-      <div className="grain" />
-
-      <header className="max-w-3xl mx-auto px-6 pt-14 pb-8">
-        <div className="flex items-center gap-2 flex-wrap mb-6 address-tag">
-          <Link href="/" className="hover:text-[var(--amber)] transition-colors">
-            0x0000
+      <header className="max-w-3xl mx-auto px-6 pt-10 pb-8">
+        <div className="flex items-center gap-2 flex-wrap mb-6 text-sm font-semibold text-[var(--label)]">
+          <Link href="/" className="hover:text-[var(--ink)] transition-colors">
+            Home
           </Link>
-          <span className="text-[var(--rule-bright)]">/</span>
+          <span>/</span>
           <Link
             href={`/${subjectSlug}`}
-            className="hover:text-[var(--amber)] transition-colors"
-            style={{ color: subject.color }}
+            className="hover:text-[var(--ink)] transition-colors"
+            style={{ color: getTileColour(subjectSlug) }}
           >
-            {subject.address}
+            {subject.code ?? subject.name}
           </Link>
-          <span className="text-[var(--rule-bright)]">/</span>
-          <span className="text-[var(--label)] uppercase">
-            {KIND_LABELS[kind as EntryKind]}
-          </span>
+          <span>/</span>
+          <span>{KIND_LABELS[kind as EntryKind]}</span>
         </div>
 
-        <h1 className="font-mono text-2xl md:text-3xl font-bold text-[var(--ink)] leading-snug">
+        <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--ink)] leading-tight">
           {entry.title}
         </h1>
 
-        <div className="flex items-center gap-3 mt-3 text-xs font-mono text-[var(--label)]">
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--label)]">
           {entry.date && <span>{entry.date}</span>}
           {entry.status && (
-            <>
-              <span>·</span>
-              <span style={{ color: entry.status === "done" ? subject.color : "var(--label)" }}>
-                {entry.status}
-              </span>
-            </>
+            <span className="rounded-full bg-[var(--accent-dim)] px-2.5 py-0.5 font-bold uppercase text-[var(--ink)]">
+              {entry.status}
+            </span>
           )}
+          {entry.tags.map((tag) => (
+            <span key={tag} className="rounded-full border border-[var(--rule-bright)] px-2.5 py-0.5">
+              {tag}
+            </span>
+          ))}
         </div>
-
-        {entry.tags.length > 0 && (
-          <div className="flex gap-2 mt-3 flex-wrap">
-            {entry.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-[11px] font-mono text-[var(--label)] border border-[var(--rule)] rounded-full px-2 py-0.5"
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
-        )}
       </header>
 
       <div className="max-w-3xl mx-auto px-6">
@@ -121,12 +107,7 @@ export default async function EntryPage({
       </article>
 
       <div className="max-w-3xl mx-auto px-6 pb-16">
-        <Link
-          href={`/${subjectSlug}`}
-          className="address-tag hover:text-[var(--amber)] transition-colors"
-        >
-          ← back to {subject.name}
-        </Link>
+        <BackPill href={`/${subjectSlug}`}>← Back to {subject.name}</BackPill>
       </div>
     </main>
   );

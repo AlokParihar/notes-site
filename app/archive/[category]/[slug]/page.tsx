@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BackPill } from "../../../ui";
 import { notFound } from "next/navigation";
 import {
   ARCHIVE_ORDER,
@@ -54,49 +55,31 @@ export default async function ArchiveEntryPage({
 
   return (
     <main className="flex-1 relative">
-      <div className="grain" />
-
-      <header className="max-w-3xl mx-auto px-6 pt-14 pb-8">
-        <div className="flex items-center gap-2 flex-wrap mb-6 address-tag">
-          <Link href="/" className="hover:text-[var(--amber)] transition-colors">
-            0x0000
+      <header className="max-w-3xl mx-auto px-6 pt-10 pb-8">
+        <div className="flex items-center gap-2 flex-wrap mb-6 text-sm font-semibold text-[var(--label)]">
+          <Link href="/" className="hover:text-[var(--ink)] transition-colors">
+            Home
           </Link>
-          <span className="text-[var(--rule-bright)]">/</span>
-          <Link
-            href="/archive"
-            className="hover:text-[var(--amber)] transition-colors"
-            style={{ color: "#c99b5f" }}
-          >
-            0xF000
+          <span>/</span>
+          <Link href="/archive" className="text-[var(--terra)] hover:text-[var(--ink)] transition-colors">
+            Archive
           </Link>
-          <span className="text-[var(--rule-bright)]">/</span>
-          <span className="text-[var(--label)]">
-            {ARCHIVE_LABELS[category as ArchiveCategory]}
-          </span>
+          <span>/</span>
+          <span>{ARCHIVE_LABELS[category as ArchiveCategory]}</span>
         </div>
 
-        <h1 className="font-mono text-2xl md:text-3xl font-bold text-[var(--ink)] leading-snug">
+        <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--ink)] leading-tight">
           {entry.title}
         </h1>
 
-        {entry.date && (
-          <div className="flex items-center gap-3 mt-3 text-xs font-mono text-[var(--label)]">
-            <span>{entry.date}</span>
-          </div>
-        )}
-
-        {entry.tags.length > 0 && (
-          <div className="flex gap-2 mt-3 flex-wrap">
-            {entry.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-[11px] font-mono text-[var(--label)] border border-[var(--rule)] rounded-full px-2 py-0.5"
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
-        )}
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--label)]">
+          {entry.date && <span>{entry.date}</span>}
+          {entry.tags.map((tag) => (
+            <span key={tag} className="rounded-full border border-[var(--rule-bright)] px-2.5 py-0.5">
+              {tag}
+            </span>
+          ))}
+        </div>
       </header>
 
       <div className="max-w-3xl mx-auto px-6">
@@ -111,12 +94,7 @@ export default async function ArchiveEntryPage({
       </article>
 
       <div className="max-w-3xl mx-auto px-6 pb-16">
-        <Link
-          href="/archive"
-          className="address-tag hover:text-[var(--amber)] transition-colors"
-        >
-          ← back to Archive
-        </Link>
+        <BackPill href="/archive">← Back to Archive</BackPill>
       </div>
     </main>
   );

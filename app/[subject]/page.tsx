@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { subjects, getSubject } from "@/lib/subjects";
+import { subjects, getSubject, getTileColour } from "@/lib/subjects";
 import { getEntriesForSubject, KIND_ORDER, KIND_LABELS } from "@/lib/content";
+import { BackPill, EntryCard } from "../ui";
 
 export function generateStaticParams() {
   return subjects.map((s) => ({ subject: s.slug }));
@@ -19,7 +19,7 @@ export async function generateMetadata({
   if (!subject) return {};
 
   const title = subject.code ? `${subject.name} (${subject.code})` : subject.name;
-  const description = `${subject.description} Semester ${subject.semester} — Alok's Notes.`;
+  const description = `${subject.description} Semester ${subject.semester} — The Inner Sanctum.`;
 
   return {
     title,
@@ -38,122 +38,62 @@ export default async function SubjectPage({
   if (!subject) notFound();
 
   const entries = getEntriesForSubject(subjectSlug);
+  // Sections that have pages, and the ones that don't (shown as one quiet line).
+  const filled = KIND_ORDER.filter((kind) => entries.some((e) => e.kind === kind));
+  const empty = KIND_ORDER.filter((kind) => !filled.includes(kind));
 
   return (
     <main className="flex-1 relative">
-      <div className="grain" />
+      <div className="max-w-5xl mx-auto px-6 pt-10">
+        <BackPill href="/">← All subjects</BackPill>
 
-      <header className="max-w-5xl mx-auto px-6 pt-14 pb-10">
-        <Link
-          href="/"
-          className="address-tag inline-block mb-6 hover:text-[var(--amber)] transition-colors"
+        {/* Header block in the same colour as this subject's homepage tile */}
+        <div
+          className="sticker mt-6 rounded-[22px] p-6 md:p-8 text-[var(--on-color)]"
+          style={{ background: getTileColour(subjectSlug) }}
         >
-          ← 0x0000
-        </Link>
-        <div className="address-tag mb-3" style={{ color: subject.color }}>
-          {subject.address}
-        </div>
-        <div className="flex items-center gap-3 flex-wrap">
-          <h1 className="font-mono text-3xl md:text-4xl font-bold text-[var(--ink)]">
+          <div className="flex flex-wrap items-center gap-3 text-sm font-bold">
+            {subject.code && <span className="rounded-full bg-[var(--on-color)] px-3 py-1 text-[var(--ink)]">{subject.code}</span>}
+            <span>Semester {subject.semester}</span>
+          </div>
+          <h1 className="mt-4 text-3xl md:text-5xl font-bold tracking-tight leading-tight">
             {subject.name}
           </h1>
-          {subject.code && (
-            <span className="text-xs font-mono text-[var(--label)] border border-[var(--rule)] rounded-full px-2 py-1">
-              {subject.code}
-            </span>
-          )}
+          <p className="mt-3 max-w-xl text-base md:text-lg leading-snug">{subject.description}</p>
         </div>
-        <p className="mt-3 text-[var(--ink-dim)] max-w-xl">
-          {subject.description}
+      </div>
+
+      {filled.map((kind) => {
+        const list = entries.filter((e) => e.kind === kind);
+        return (
+          <section key={kind} className="max-w-5xl mx-auto px-6 pt-12">
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[var(--ink)]">
+              {KIND_LABELS[kind]}
+              <span className="ml-3 text-base font-semibold text-[var(--label)]">{list.length}</span>
+            </h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {list.map((entry) => (
+                <EntryCard
+                  key={entry.slug}
+                  href={`/${subjectSlug}/${kind}/${entry.slug}`}
+                  title={entry.title}
+                  summary={entry.summary}
+                  tags={entry.tags}
+                  date={entry.date}
+                  status={entry.status}
+                />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+
+      {empty.length > 0 && (
+        <p className="max-w-5xl mx-auto px-6 pt-12 pb-16 text-sm text-[var(--label)]">
+          Not added yet: {empty.map((k) => KIND_LABELS[k]).join(" · ")}
         </p>
-      </header>
-
-      {KIND_ORDER.map((kind) => (
-        <EntrySection
-          key={kind}
-          title={KIND_LABELS[kind]}
-          entries={entries.filter((e) => e.kind === kind)}
-          subjectSlug={subjectSlug}
-          kind={kind}
-          accent={subject.color}
-        />
-      ))}
-    </main>
-  );
-}
-
-function EntrySection({
-  title,
-  entries,
-  subjectSlug,
-  kind,
-  accent,
-}: {
-  title: string;
-  entries: ReturnType<typeof getEntriesForSubject>;
-  subjectSlug: string;
-  kind: string;
-  accent: string;
-}) {
-  return (
-    <section className="max-w-5xl mx-auto px-6 py-8">
-      <div className="address-tag mb-6">{title.toUpperCase()}</div>
-
-      {entries.length === 0 ? (
-        <p className="text-sm text-[var(--ink-dim)] font-mono py-6 border-t border-[var(--rule)]">
-          nothing here yet.
-        </p>
-      ) : (
-        <div className="flex flex-col">
-          {entries.map((entry) => (
-            <Link
-              key={entry.slug}
-              href={`/${subjectSlug}/${kind}/${entry.slug}`}
-              className="group flex items-start gap-4 py-5 border-t border-[var(--rule)] hover:border-t-[var(--accent-dim)] transition-colors"
-            >
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <h3 className="font-mono text-base font-medium text-[var(--ink)]">
-                    <span className="group-hover:underline decoration-[var(--accent-dim)] underline-offset-4">
-                      {entry.title}
-                    </span>
-                  </h3>
-                  {entry.status && (
-                    <span
-                      className="text-[10px] font-mono uppercase tracking-wide px-2 py-0.5 rounded-full border"
-                      style={{
-                        borderColor:
-                          entry.status === "done" ? accent : "var(--rule-bright)",
-                        color: entry.status === "done" ? accent : "var(--label)",
-                      }}
-                    >
-                      {entry.status}
-                    </span>
-                  )}
-                </div>
-                {entry.summary && (
-                  <p className="text-sm text-[var(--ink-dim)] mt-1.5 max-w-xl">
-                    {entry.summary}
-                  </p>
-                )}
-                {entry.tags.length > 0 && (
-                  <div className="flex gap-2 mt-2 flex-wrap">
-                    {entry.tags.map((tag) => (
-                      <span key={tag} className="text-[11px] font-mono text-[var(--label)]">
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <span className="text-xs font-mono text-[var(--label)] shrink-0 pt-1">
-                {entry.date}
-              </span>
-            </Link>
-          ))}
-          <div className="border-t border-[var(--rule)]" />
-        </div>
       )}
-    </section>
+      {empty.length === 0 && <div className="pb-16" />}
+    </main>
   );
 }

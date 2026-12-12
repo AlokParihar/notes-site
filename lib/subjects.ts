@@ -222,3 +222,22 @@ export function getSemesters() {
     subjects: subjects.filter((s) => s.semester === sem),
   }));
 }
+
+// Tile / header colours (CSS variables from globals.css). A subject gets the
+// colour matching its position inside its semester, so the homepage tile and the
+// subject page header always agree.
+export const TILE_COLOURS = [
+  "var(--blue)",
+  "var(--ochre)",
+  "var(--sage)",
+  "var(--mauve)",
+  "var(--terra)",
+];
+
+export function getTileColour(slug: string) {
+  const subject = getSubject(slug);
+  if (!subject) return TILE_COLOURS[0];
+  const sameSem = subjects.filter((x) => x.semester === subject.semester);
+  const index = sameSem.findIndex((x) => x.slug === slug);
+  return TILE_COLOURS[index % TILE_COLOURS.length];
+}

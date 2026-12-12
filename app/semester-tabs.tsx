@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import ProgressLine from "./progress-line";
+import { TILE_COLOURS } from "@/lib/subjects";
 
 // One subject tile. Everything here is plain data computed on the server in page.tsx.
 export type TileData = {
@@ -15,14 +16,6 @@ export type TileData = {
 };
 
 export type SemesterData = { semester: number; tiles: TileData[] };
-
-const TILE_COLOURS = [
-  "var(--blue)",
-  "var(--ochre)",
-  "var(--sage)",
-  "var(--mauve)",
-  "var(--terra)",
-];
 
 // Codes like CS503A / CS504C are electives (you pick one of A, B, C).
 const isElective = (code: string) => /\d[ABC]$/.test(code);
