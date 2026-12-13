@@ -109,15 +109,7 @@ export const subjects: Subject[] = [
     color: "#7fa08f",
     semester: 2,
   },
-  {
-    slug: "language-lab-seminars",
-    name: "Language Lab & Seminars",
-    code: "BT206",
-    address: "0x2150",
-    description: "Speaking, reading, writing and role-play sessions.",
-    color: "#7fa08f",
-    semester: 2,
-  },
+ 
   {
     slug: "energy-environmental-engineering",
     name: "Energy & Environmental Engineering",
@@ -208,15 +200,7 @@ export const subjects: Subject[] = [
     color: "#7fa08f",
     semester: 4,
   },
-  {
-    slug: "programming-practices",
-    name: "Programming Practices",
-    code: "CS406",
-    address: "0x4050",
-    description: "Java, collections, web technologies, .NET, Python, MATLAB.",
-    color: "#7fa08f",
-    semester: 4,
-  },
+ 
   {
     slug: "theory-of-computation",
     name: "Theory of Computation",
@@ -259,15 +243,6 @@ export const subjects: Subject[] = [
     code: "CS504B",
     address: "0x5031",
     description: "C basics to OOP concepts.",
-    color: "#7fa08f",
-    semester: 5,
-  },
-  {
-    slug: "linux-lab",
-    name: "Linux Lab",
-    code: "CS505",
-    address: "0x5040",
-    description: "Linux shell, file system, processes, security, DHCP.",
     color: "#7fa08f",
     semester: 5,
   },
