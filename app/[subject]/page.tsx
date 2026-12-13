@@ -41,6 +41,7 @@ export default async function SubjectPage({
   // Sections that have pages, and the ones that don't (shown as one quiet line).
   const filled = KIND_ORDER.filter((kind) => entries.some((e) => e.kind === kind));
   const empty = KIND_ORDER.filter((kind) => !filled.includes(kind));
+  const colour = getTileColour(subjectSlug);
 
   return (
     <main className="flex-1 relative">
@@ -50,7 +51,7 @@ export default async function SubjectPage({
         {/* Header block in the same colour as this subject's homepage tile */}
         <div
           className="sticker mt-6 rounded-[22px] p-6 md:p-8 text-[var(--on-color)]"
-          style={{ background: getTileColour(subjectSlug) }}
+          style={{ background: colour }}
         >
           <div className="flex flex-wrap items-center gap-3 text-sm font-bold">
             {subject.code && <span className="rounded-full bg-[var(--on-color)] px-3 py-1 text-[var(--ink)]">{subject.code}</span>}
@@ -63,30 +64,28 @@ export default async function SubjectPage({
         </div>
       </div>
 
-      {filled.map((kind) => {
-        const list = entries.filter((e) => e.kind === kind);
-        return (
-          <section key={kind} className="max-w-5xl mx-auto px-6 pt-12">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[var(--ink)]">
-              {KIND_LABELS[kind]}
-              <span className="ml-3 text-base font-semibold text-[var(--label)]">{list.length}</span>
-            </h2>
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {list.map((entry) => (
+      {/* One grid for everything: each card carries its own coloured label. */}
+      <section className="max-w-5xl mx-auto px-6 pt-10">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filled.flatMap((kind) =>
+            entries
+              .filter((e) => e.kind === kind)
+              .map((entry) => (
                 <EntryCard
-                  key={entry.slug}
+                  key={`${kind}/${entry.slug}`}
                   href={`/${subjectSlug}/${kind}/${entry.slug}`}
+                  label={KIND_LABELS[kind]}
+                  accent={colour}
                   title={entry.title}
                   summary={entry.summary}
                   tags={entry.tags}
                   date={entry.date}
                   status={entry.status}
                 />
-              ))}
-            </div>
-          </section>
-        );
-      })}
+              ))
+          )}
+        </div>
+      </section>
 
       {empty.length > 0 && (
         <p className="max-w-5xl mx-auto px-6 pt-12 pb-16 text-sm text-[var(--label)]">
