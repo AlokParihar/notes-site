@@ -7,6 +7,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
+import Link from "next/link";
 import GoatCounter from "./goatcounter";
 import MusicDisc from "./music-disc";
 import { YOUTUBE_PLAYLIST, getPlaylistId } from "@/lib/music";
@@ -78,6 +79,12 @@ export default function RootLayout({
                 className="w-full min-w-0 sm:w-60 bg-[var(--bg-raised)] border-2 border-[var(--rule-bright)] rounded-xl px-3.5 py-1.5 text-sm text-[var(--ink)] placeholder:text-[var(--label)] focus:outline-none focus:border-[var(--amber)]"
               />
             </form>
+            <Link
+              href="/todo"
+              className="sticker shrink-0 text-sm font-bold bg-[var(--blue)] text-[var(--on-color)] rounded-xl px-3.5 py-1.5"
+            >
+              To-do
+            </Link>
             <a
               href={FEEDBACK_URL}
               target="_blank"

@@ -102,7 +102,7 @@ export default function Home() {
       <SemesterTabs data={data} initial={CURRENT_SEMESTER} />
 
       {/* ---------- Archive + College ---------- */}
-      <section className="max-w-5xl mx-auto px-6 py-10 grid gap-6 md:grid-cols-2">
+      <section className="max-w-5xl mx-auto px-6 py-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Link
           href="/archive"
           className="sticker flex flex-col min-h-[190px] rounded-[22px] p-6 bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] !shadow-[6px_6px_0_var(--terra)]"
@@ -114,6 +114,18 @@ export default function Home() {
           <span className="mt-2 text-sm leading-relaxed text-[var(--ink-dim)]">
             DSA practice and interview guides. Career-track, not for a specific
             semester.
+          </span>
+        </Link>
+
+        <Link
+          href="/todo"
+          className="sticker flex flex-col min-h-[190px] rounded-[22px] p-6 bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] !shadow-[6px_6px_0_var(--blue)]"
+        >
+          <span className="text-xs font-bold tracking-widest text-[var(--blue)]">PLAN YOUR STUDY</span>
+          <span className="mt-3 text-3xl font-bold tracking-tight">To-do list</span>
+          <span className="mt-2 text-sm leading-relaxed text-[var(--ink-dim)]">
+            Write down what you need to do, add a subject and a date, and tick it
+            off. Saved on your device, no login.
           </span>
         </Link>
 
