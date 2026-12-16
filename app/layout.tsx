@@ -11,13 +11,10 @@ import Link from "next/link";
 import GoatCounter from "./goatcounter";
 import MusicDisc from "./music-disc";
 import { YOUTUBE_PLAYLIST, getPlaylistId } from "@/lib/music";
-import { MILE_URL, POD_URL } from "@/lib/links";
+import { FEEDBACK_URL, MILE_URL, POD_URL } from "@/lib/links";
 
 const SITE_URL = "https://notes-site-theta.vercel.app";
 const SITE_NAME = "The Inner Sanctum";
-// Google Form that collects feedback; change this one line if the form ever moves.
-const FEEDBACK_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSevkSCL84IfSkEyvhz8xvtPWzJpoT8VbOvqJPbbADNzRwhE-Q/viewform";
 const SITE_DESCRIPTION =
   "Syllabus, previous-year papers and notes for RGPV CSE subjects, plus DSA practice and interview guides — worked through once and kept here.";
 

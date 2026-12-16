@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSubject, getTileColour } from "@/lib/subjects";
 import { BackPill } from "../../../ui";
+import HelpOut from "../../../help-out";
 import { getEntry, getAllEntryMeta, EntryKind, KIND_LABELS, KIND_ORDER } from "@/lib/content";
 import { countTrackable, isTrackablePage, trackerKind } from "@/lib/progress";
 import { progressKey } from "@/lib/progress-key";
@@ -106,6 +107,10 @@ export default async function EntryPage({
           <div className="prose-note" dangerouslySetInnerHTML={{ __html: entry.html }} />
         )}
       </article>
+
+      <div className="max-w-3xl mx-auto px-6 pb-10">
+        <HelpOut page={`${entry.title} (/${subjectSlug}/${kind}/${slug})`} subjectName={subject.name} />
+      </div>
 
       <div className="max-w-3xl mx-auto px-6 pb-16">
         <BackPill href={`/${subjectSlug}`}>← Back to {subject.name}</BackPill>

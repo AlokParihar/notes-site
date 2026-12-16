@@ -4,6 +4,7 @@ import { subjects, getSubject, getTileColour } from "@/lib/subjects";
 import { getEntriesForSubject, KIND_ORDER, KIND_LABELS } from "@/lib/content";
 import { BackPill, EntryCard } from "../ui";
 import ProgressLine from "../progress-line";
+import HelpOut from "../help-out";
 import { getTrackers } from "@/lib/progress";
 
 export function generateStaticParams() {
@@ -102,11 +103,13 @@ export default async function SubjectPage({
       </section>
 
       {empty.length > 0 && (
-        <p className="max-w-5xl mx-auto px-6 pt-12 pb-16 text-sm text-[var(--label)]">
+        <p className="max-w-5xl mx-auto px-6 pt-10 text-sm text-[var(--label)]">
           Not added yet: {empty.map((k) => KIND_LABELS[k]).join(" · ")}
         </p>
       )}
-      {empty.length === 0 && <div className="pb-16" />}
+      <div className="max-w-5xl mx-auto px-6 pt-8 pb-16">
+        <HelpOut page={subject.name} subjectName={subject.name} />
+      </div>
     </main>
   );
 }
