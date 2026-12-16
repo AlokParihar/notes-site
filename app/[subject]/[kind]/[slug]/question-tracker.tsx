@@ -32,11 +32,15 @@ export default function QuestionTracker({
   html,
   storageKey,
   total,
+  noun = "questions",
 }: {
   html: string;
   storageKey: string;
   total: number;
+  noun?: "questions" | "topics";
 }) {
+  // Words shown to the student: "revised 3 / 62 questions" or "covered 3 / 40 topics".
+  const verb = noun === "topics" ? "covered" : "revised";
   const ref = useRef<HTMLDivElement>(null);
   const done = useProgress(storageKey);
   // Same object every render. If React sees a "new" object it re-applies the HTML
@@ -59,7 +63,7 @@ export default function QuestionTracker({
       const n = seen.get(base) ?? 0;
       seen.set(base, n + 1);
       box.dataset.qid = n === 0 ? base : `${base}-${n}`;
-      box.setAttribute("aria-label", "Mark this question as revised");
+      box.setAttribute("aria-label", noun === "topics" ? "Mark this topic as covered" : "Mark this question as revised");
       li.classList.add("q-item");
       li.prepend(box);
     }
@@ -78,7 +82,7 @@ export default function QuestionTracker({
     }
     root.addEventListener("change", onChange);
     return () => root.removeEventListener("change", onChange);
-  }, [storageKey]);
+  }, [storageKey, noun]);
 
   // 2) Whenever progress changes (or loads): show the saved ticks.
   useEffect(() => {
@@ -106,7 +110,7 @@ export default function QuestionTracker({
       <div className="sticky top-0 z-10 -mx-2 px-2 py-3 mb-4 bg-[var(--bg)] border-b border-[var(--rule)]">
         <div className="flex items-center justify-between gap-3 text-xs">
           <span className="text-[var(--ink-dim)]">
-            revised <span className="text-[var(--amber)]">{count}</span> / {total} questions
+            {verb} <span className="text-[var(--amber)]">{count}</span> / {total} {noun}
             <span className="text-[var(--label)]"> · saved on this device</span>
           </span>
           {count > 0 && (
@@ -125,7 +129,7 @@ export default function QuestionTracker({
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={count}
-          aria-label="Revision progress"
+          aria-label="Progress"
         >
           <div
             className="h-full bg-[var(--accent)] transition-all"

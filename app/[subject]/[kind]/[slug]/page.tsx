@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getSubject, getTileColour } from "@/lib/subjects";
 import { BackPill } from "../../../ui";
 import { getEntry, getAllEntryMeta, EntryKind, KIND_LABELS, KIND_ORDER } from "@/lib/content";
-import { countTrackable, isTrackablePage } from "@/lib/progress";
+import { countTrackable, isTrackablePage, trackerKind } from "@/lib/progress";
 import { progressKey } from "@/lib/progress-key";
 import QuestionTracker from "./question-tracker";
 
@@ -100,6 +100,7 @@ export default async function EntryPage({
             html={entry.html}
             storageKey={progressKey(subjectSlug, slug)}
             total={countTrackable(subjectSlug, kind, slug)}
+            noun={trackerKind(kind)}
           />
         ) : (
           <div className="prose-note" dangerouslySetInnerHTML={{ __html: entry.html }} />

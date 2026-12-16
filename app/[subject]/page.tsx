@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { subjects, getSubject, getTileColour } from "@/lib/subjects";
 import { getEntriesForSubject, KIND_ORDER, KIND_LABELS } from "@/lib/content";
 import { BackPill, EntryCard } from "../ui";
+import ProgressLine from "../progress-line";
+import { getTrackers } from "@/lib/progress";
 
 export function generateStaticParams() {
   return subjects.map((s) => ({ subject: s.slug }));
@@ -42,6 +44,7 @@ export default async function SubjectPage({
   const filled = KIND_ORDER.filter((kind) => entries.some((e) => e.kind === kind));
   const empty = KIND_ORDER.filter((kind) => !filled.includes(kind));
   const colour = getTileColour(subjectSlug);
+  const trackers = getTrackers(subjectSlug);
 
   return (
     <main className="flex-1 relative">
@@ -61,6 +64,17 @@ export default async function SubjectPage({
             {subject.name}
           </h1>
           <p className="mt-3 max-w-xl text-base md:text-lg leading-snug">{subject.description}</p>
+          <div className="mt-3 text-sm">
+            {trackers.map((tr) => (
+              <ProgressLine
+                key={tr.slug}
+                subjectSlug={subjectSlug}
+                slug={tr.slug}
+                total={tr.total}
+                kind={tr.kind}
+              />
+            ))}
+          </div>
         </div>
       </div>
 

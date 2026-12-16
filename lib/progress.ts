@@ -24,18 +24,28 @@ export function countTrackable(subjectSlug: string, kind: string, slug: string):
   return count;
 }
 
+// Two kinds of page get ticks: Important Questions pages and Syllabus pages.
 export function isTrackablePage(kind: string, slug: string): boolean {
-  return kind === "qb" && slug.endsWith("important-questions");
+  return (
+    (kind === "qb" && slug.endsWith("important-questions")) ||
+    kind === "syllabus"
+  );
 }
 
-// The Important Questions page of a subject, if it has one (used on the homepage).
-export function getTrackerInfo(subjectSlug: string) {
-  const entry = getEntriesForSubject(subjectSlug).find((e) =>
-    isTrackablePage(e.kind, e.slug)
-  );
-  if (!entry) return null;
-  return {
-    slug: entry.slug,
-    total: countTrackable(subjectSlug, entry.kind, entry.slug),
-  };
+// "questions" = tick questions you've revised, "topics" = tick syllabus topics you've covered.
+export type TrackerKind = "questions" | "topics";
+export function trackerKind(kind: string): TrackerKind {
+  return kind === "syllabus" ? "topics" : "questions";
+}
+
+// Every trackable page of a subject (used on the homepage tiles and subject header).
+export function getTrackers(subjectSlug: string) {
+  return getEntriesForSubject(subjectSlug)
+    .filter((e) => isTrackablePage(e.kind, e.slug))
+    .map((e) => ({
+      slug: e.slug,
+      kind: trackerKind(e.kind),
+      total: countTrackable(subjectSlug, e.kind, e.slug),
+    }))
+    .filter((t) => t.total > 0);
 }

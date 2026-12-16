@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getSemesters, ALL_SEMESTERS, CURRENT_SEMESTER } from "@/lib/subjects";
 import { getEntriesForSubject, KIND_ORDER, type EntryKind } from "@/lib/content";
-import { getTrackerInfo } from "@/lib/progress";
+import { getTrackers } from "@/lib/progress";
 import SemesterTabs, { type SemesterData } from "./semester-tabs";
 import { MILE_URL, POD_URL } from "@/lib/links";
 
@@ -41,7 +41,7 @@ export default function Home() {
           code: subject.code ?? "",
           description: subject.description,
           inside: inside.join(" · "),
-          tracker: getTrackerInfo(subject.slug),
+          trackers: getTrackers(subject.slug),
         };
       }),
     };

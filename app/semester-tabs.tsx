@@ -12,7 +12,7 @@ export type TileData = {
   code: string;
   description: string;
   inside: string;
-  tracker: { slug: string; total: number } | null;
+  trackers: { slug: string; kind: "questions" | "topics"; total: number }[];
 };
 
 export type SemesterData = { semester: number; tiles: TileData[] };
@@ -88,13 +88,15 @@ export default function SemesterTabs({
                   <span className="mt-auto pt-4 text-xs font-bold">
                     {t.inside || "nothing loaded yet"}
                   </span>
-                  {t.tracker && (
+                  {t.trackers.map((tr) => (
                     <ProgressLine
+                      key={tr.slug}
                       subjectSlug={t.slug}
-                      slug={t.tracker.slug}
-                      total={t.tracker.total}
+                      slug={tr.slug}
+                      total={tr.total}
+                      kind={tr.kind}
                     />
-                  )}
+                  ))}
                 </Link>
               ))}
             </div>
