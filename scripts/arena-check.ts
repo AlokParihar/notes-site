@@ -11,6 +11,8 @@ import { changeText } from "../lib/arena/topics/percentages";
 import type { Question } from "../lib/arena";
 
 type P = Record<string, number>;
+const g = (a: number, b: number): number => (b === 0 ? a : g(b, a % b));
+const reduce = (n: number, d: number) => `${n / g(n, d)}/${d / g(n, d)}`;
 const approx = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 const pc = (n: number) => `${fmt(n)}%`;
 const plText = (n: number) => {
@@ -19,7 +21,7 @@ const plText = (n: number) => {
 };
 
 // Each oracle returns the text of the correct option, worked out independently.
-const oracles: Record<string, (p: P) => string> = {
+const oracles: Record<string, (p: P, q: Question) => string> = {
   "pct-of": (p) => fmt((p.n / 100) * p.pct),
   "pct-what": (p) => {
     for (let x = 0.5; x <= 400; x += 0.5) if (approx((p.b * x) / 100, p.a)) return pc(x);
@@ -172,6 +174,123 @@ const oracles: Record<string, (p: P) => string> = {
     for (let i = 0; i < 4; i++) even.push(p.b + i * p.d2);
     return fmt(even[3]);
   },
+  // ---------- averages ----------
+  "avg-new": (p) => {
+    for (let x = 0; x <= 3000; x++) if ((p.n * p.a + x) / (p.n + 1) === p.b) return fmt(x);
+    return "NOT FOUND";
+  },
+  "avg-replace": (p) => {
+    const ages = Array.from({ length: p.n }, () => p.a);
+    ages[0] = p.p; // pretend the leaver was first; keep the total right
+    ages[1] += p.a - p.p; // so the old average is still p.a
+    ages[0] = p.q;
+    return `${fmt(ages.reduce((s, v) => s + v, 0) / p.n)} years`;
+  },
+  "avg-weighted": (p) => {
+    const all = [...Array(p.n1).fill(p.a1), ...Array(p.n2).fill(p.a2)];
+    return `${fmt(all.reduce((s: number, v: number) => s + v, 0) / all.length)} marks`;
+  },
+  "avg-consecutive": (p) => {
+    const xs = Array.from({ length: p.n }, (_, i) => (p.kind === 0 ? 2 * i + 1 : p.kind === 1 ? 2 * i + 2 : i + 1));
+    return fmt(xs.reduce((s, v) => s + v, 0) / p.n);
+  },
+  "avg-missing": (p) => {
+    const known = [p.k0, p.k1, p.k2, p.k3];
+    for (let x = 0; x <= 200; x++) if ((known.reduce((s, v) => s + v, 0) + x) / 5 === p.avg) return fmt(x);
+    return "NOT FOUND";
+  },
+  // ---------- interest ----------
+  "int-si": (p) => {
+    let interest = 0;
+    for (let y = 0; y < p.t; y++) interest += (p.p * p.rate) / 100;
+    return rupees(interest);
+  },
+  "int-si-rate": (p, q) => {
+    const amounts = [...q.prompt.matchAll(/₹([\d,]+)/g)].map((m) => Number(m[1].replace(/,/g, "")));
+    const interest = amounts[1];
+    for (let rate = 1; rate <= 40; rate++) if ((p.p * rate * p.t) / 100 === interest) return `${rate}%`;
+    return "NOT FOUND";
+  },
+  "int-ci": (p) => {
+    let amount = p.p;
+    for (let y = 0; y < 2; y++) amount += (amount * p.rate) / 100;
+    return rupees(Math.round((amount - p.p) * 100) / 100);
+  },
+  "int-diff": (p) => {
+    let amount = p.p;
+    let si = 0;
+    for (let y = 0; y < 2; y++) {
+      amount += (amount * p.rate) / 100;
+      si += (p.p * p.rate) / 100;
+    }
+    return rupees(Math.round((amount - p.p - si) * 100) / 100);
+  },
+  "int-multiply": (p) => {
+    for (let t = 1; t <= 200; t++) if (Math.abs((100 + p.rate * t) / 100 - p.k) < 1e-9) return `${fmt(t)} years`;
+    return "NOT FOUND";
+  },
+  // ---------- hcf & lcm ----------
+  "num-hcf": (p) => {
+    for (let d = Math.min(p.x, p.y); d >= 1; d--) if (p.x % d === 0 && p.y % d === 0) return fmt(d);
+    return "NOT FOUND";
+  },
+  "num-lcm": (p) => {
+    for (let m = Math.max(p.x, p.y); m <= p.x * p.y; m++) if (m % p.x === 0 && m % p.y === 0) return fmt(m);
+    return "NOT FOUND";
+  },
+  "num-product": (p) => {
+    const hcf = (a: number, b: number): number => (b === 0 ? a : hcf(b, a % b));
+    for (let n = 1; n <= 20000; n++) {
+      const h = hcf(p.n1, n);
+      if (h === p.h && (p.n1 * n) / h === p.l) return fmt(n);
+    }
+    return "NOT FOUND";
+  },
+  "num-bells": (p) => {
+    for (let t = 1; t <= 100000; t++) if (t % p.a === 0 && t % p.b === 0 && t % p.c === 0) return `${t} minutes`;
+    return "NOT FOUND";
+  },
+  "num-remainder": (p) => {
+    for (let d = p.m1; d >= 1; d--) if (d > p.rem && p.m1 % d === p.rem && p.m2 % d === p.rem) return fmt(d);
+    return "NOT FOUND";
+  },
+  // ---------- probability & counting ----------
+  "prob-dice": (p) => {
+    let c = 0;
+    for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b === p.target) c++;
+    return reduce(c, 36);
+  },
+  "prob-bag": (p) => {
+    const balls = [...Array(p.red).fill("r"), ...Array(p.blue).fill("b"), ...Array(p.green).fill("g")];
+    return reduce(balls.filter((b) => b !== "r").length, balls.length);
+  },
+  "prob-two": (p) => {
+    const balls = [...Array(p.red).fill("r"), ...Array(p.other).fill("w")];
+    let good = 0;
+    let all = 0;
+    for (let i = 0; i < balls.length; i++) for (let j = 0; j < balls.length; j++) if (i !== j) { all++; if (balls[i] === "r" && balls[j] === "r") good++; }
+    return reduce(good, all);
+  },
+  "cnt-select": (p) => {
+    const go = (from: number, left: number): number => (left === 0 ? 1 : from >= p.n ? 0 : go(from + 1, left - 1) + go(from + 1, left));
+    return go(0, p.k).toLocaleString("en-IN");
+  },
+  "cnt-seat": (p) => {
+    const go = (used: number, left: number): number => {
+      if (left === 0) return 1;
+      let t = 0;
+      for (let i = 0; i < p.n; i++) if (!(used & (1 << i))) t += go(used | (1 << i), left - 1);
+      return t;
+    };
+    return go(0, p.k).toLocaleString("en-IN");
+  },
+  "cnt-committee": (p) => {
+    const subsets = (n: number, k: number): number => {
+      const go = (from: number, left: number): number => (left === 0 ? 1 : from >= n ? 0 : go(from + 1, left - 1) + go(from + 1, left));
+      return go(0, k);
+    };
+    return (subsets(p.men, p.m) * subsets(p.women, p.w)).toLocaleString("en-IN");
+  },
   "series-fib": (p) => {
     const xs = [p.x, p.y];
     while (xs.length < 7) xs.push(xs[xs.length - 1] + xs[xs.length - 2]);
@@ -213,7 +332,7 @@ for (const topic of TOPICS) {
       const everything = [q.prompt, ...q.options, ...q.steps].join(" ");
       if (/NaN|undefined|Infinity|null/.test(everything)) fail(`${t.id} seed ${seed}: bad text: ${everything.slice(0, 120)}`);
       if (q.options.length !== 4 || new Set(q.options).size !== 4) fail(`${t.id} seed ${seed}: options not 4 distinct: ${q.options}`);
-      const expected = oracle(q.params);
+      const expected = oracle(q.params, q);
       if (expected !== right) fail(`${t.id} seed ${seed}: site says "${right}", independent check says "${expected}"  | ${q.prompt.replace(/\n/g, " ")}`);
       const sh = shape(right);
       if (q.options.some((o) => shape(o) !== sh)) fail(`${t.id} seed ${seed}: options look different from each other: ${q.options}`);

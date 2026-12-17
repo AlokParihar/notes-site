@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import ProgressLine from "./progress-line";
 import { TILE_COLOURS } from "@/lib/subjects";
 
 // One subject tile. Everything here is plain data computed on the server in page.tsx.
@@ -12,7 +11,6 @@ export type TileData = {
   code: string;
   description: string;
   inside: string;
-  trackers: { slug: string; kind: "questions" | "topics"; total: number }[];
 };
 
 export type SemesterData = { semester: number; tiles: TileData[] };
@@ -88,15 +86,6 @@ export default function SemesterTabs({
                   <span className="mt-auto pt-4 text-xs font-bold">
                     {t.inside || "nothing loaded yet"}
                   </span>
-                  {t.trackers.map((tr) => (
-                    <ProgressLine
-                      key={tr.slug}
-                      subjectSlug={t.slug}
-                      slug={tr.slug}
-                      total={tr.total}
-                      kind={tr.kind}
-                    />
-                  ))}
                 </Link>
               ))}
             </div>

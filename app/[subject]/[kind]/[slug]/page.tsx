@@ -5,9 +5,6 @@ import { getSubject, getTileColour } from "@/lib/subjects";
 import { BackPill } from "../../../ui";
 import HelpOut from "../../../help-out";
 import { getEntry, getAllEntryMeta, EntryKind, KIND_LABELS, KIND_ORDER } from "@/lib/content";
-import { countTrackable, isTrackablePage, trackerKind } from "@/lib/progress";
-import { progressKey } from "@/lib/progress-key";
-import QuestionTracker from "./question-tracker";
 
 export function generateStaticParams() {
   const all = getAllEntryMeta();
@@ -96,16 +93,7 @@ export default async function EntryPage({
       </div>
 
       <article className="max-w-3xl mx-auto px-6 pb-20">
-        {isTrackablePage(kind, slug) ? (
-          <QuestionTracker
-            html={entry.html}
-            storageKey={progressKey(subjectSlug, slug)}
-            total={countTrackable(subjectSlug, kind, slug)}
-            noun={trackerKind(kind)}
-          />
-        ) : (
-          <div className="prose-note" dangerouslySetInnerHTML={{ __html: entry.html }} />
-        )}
+        <div className="prose-note" dangerouslySetInnerHTML={{ __html: entry.html }} />
       </article>
 
       <div className="max-w-3xl mx-auto px-6 pb-10">

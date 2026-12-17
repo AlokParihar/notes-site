@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { BADGES, DAILY_GOAL, summarise, earned } from "@/lib/arena/rewards";
 import { useAttempts, statsFor, statusOf, clearAttempts } from "@/lib/arena/store";
 
 type T = { slug: string; name: string; blurb: string };
@@ -13,6 +14,11 @@ export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) 
   const attempts = useAttempts();
   const [confirming, setConfirming] = useState(false);
 
+  const sum = summarise(attempts);
+  const have = new Set(earned(sum));
+  const goalPct = Math.min(100, Math.round((sum.todayQuestions / DAILY_GOAL) * 100));
+  const levelPct = Math.round((sum.intoLevel / sum.levelSpan) * 100);
+
   const rows = topics.map((t, i) => {
     const s = statsFor(attempts, t.slug);
     return { ...t, s, status: statusOf(s), colour: COLOURS[i % COLOURS.length] };
@@ -23,7 +29,25 @@ export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) 
 
   return (
     <div className="mt-8">
-      <div className="flex flex-wrap gap-3">
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Stat label="LEVEL" big={`${sum.level}`} sub={`${sum.title} · ${sum.intoLevel}/${sum.levelSpan} XP`} pct={levelPct} colour="var(--sage)" />
+        <Stat
+          label="STREAK"
+          big={`${sum.streak} day${sum.streak === 1 ? "" : "s"}`}
+          sub={sum.streak > 0 ? `Best: ${sum.longest}. Practise today to keep it.` : "Do a drill today to start one"}
+          pct={Math.min(100, sum.streak * 14)}
+          colour="var(--ochre)"
+        />
+        <Stat
+          label="TODAY'S GOAL"
+          big={`${Math.min(sum.todayQuestions, DAILY_GOAL)} / ${DAILY_GOAL}`}
+          sub={sum.todayQuestions >= DAILY_GOAL ? "Goal done. Anything more is bonus." : "questions answered today"}
+          pct={goalPct}
+          colour="var(--blue)"
+        />
+      </div>
+
+      <div className="mt-6 flex flex-wrap gap-3">
         {weakest && weakest.status !== "strong" ? (
           <Link
             href={`/arena/${weakest.slug}`}
@@ -83,6 +107,27 @@ export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) 
         ))}
       </div>
 
+      <h2 className="mt-10 text-sm font-bold tracking-widest text-[var(--label)]">
+        BADGES · {have.size} / {BADGES.length}
+      </h2>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {BADGES.map((b) => {
+          const on = have.has(b.id);
+          return (
+            <li
+              key={b.id}
+              className={`rounded-xl border-2 px-4 py-3 ${on ? "border-[var(--ochre)] bg-[var(--bg-raised)]" : "border-[var(--rule)] opacity-60"}`}
+            >
+              <p className="text-sm font-bold text-[var(--ink)]">
+                {on ? "★ " : "☆ "}
+                {b.name} <span className="sr-only">{on ? "(earned)" : "(locked)"}</span>
+              </p>
+              <p className="text-xs text-[var(--ink-dim)]">{b.how}</p>
+            </li>
+          );
+        })}
+      </ul>
+
       <p className="mt-6 text-xs text-[var(--label)]">
         Accuracy is over your last 5 drills in each topic. Strong is 80% or more, needs work is
         under 60%.
@@ -112,6 +157,19 @@ export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) 
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+function Stat({ label, big, sub, pct, colour }: { label: string; big: string; sub: string; pct: number; colour: string }) {
+  return (
+    <div className="rounded-[20px] border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-5">
+      <p className="text-xs font-bold tracking-widest text-[var(--label)]">{label}</p>
+      <p className="mt-1 text-3xl font-bold text-[var(--ink)]">{big}</p>
+      <div className="mt-3 h-2.5 rounded-full bg-[var(--bg-inset)] border border-[var(--rule)] overflow-hidden">
+        <div className="bar-grow h-full" style={{ width: `${pct}%`, background: colour }} />
+      </div>
+      <p className="mt-2 text-xs text-[var(--ink-dim)]">{sub}</p>
     </div>
   );
 }

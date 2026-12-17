@@ -6,10 +6,14 @@ import { work } from "./topics/work";
 import { speed } from "./topics/speed";
 import { profit } from "./topics/profit";
 import { series } from "./topics/series";
+import { averages } from "./topics/averages";
+import { interest } from "./topics/interest";
+import { numbers } from "./topics/numbers";
+import { probability } from "./topics/probability";
 
 export type { Question, Topic } from "./core";
 
-export const TOPICS: Topic[] = [percentages, ratioTopic, work, speed, profit, series];
+export const TOPICS: Topic[] = [percentages, ratioTopic, work, speed, profit, series, averages, interest, numbers, probability];
 
 export const MIXED = {
   slug: "mixed",

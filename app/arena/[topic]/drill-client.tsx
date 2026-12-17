@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { makeDrill, type Question } from "@/lib/arena";
-import { recordAttempts, type Attempt } from "@/lib/arena/store";
+import { recordAttempts, useAttempts, type Attempt } from "@/lib/arena/store";
+import { BADGES, summarise, earned } from "@/lib/arena/rewards";
 
 type Mode = "exam" | "instant";
 
@@ -19,7 +20,17 @@ type Run = {
   mode: Mode;
 };
 
-type Result = Pick<Run, "qs" | "picks" | "times" | "limit" | "mode">;
+type Reward = {
+  xp: number;
+  levelUp: number | null;
+  title: string;
+  newBadges: string[];
+  streak: number;
+  streakGrew: boolean;
+  todayQuestions: number;
+};
+
+type Result = Pick<Run, "qs" | "picks" | "times" | "limit" | "mode"> & { reward: Reward | null };
 
 const LETTERS = ["A", "B", "C", "D"];
 const btn = "sticker rounded-xl font-bold text-sm px-5 py-2.5";
@@ -32,6 +43,11 @@ export default function DrillClient({ slug, names }: { slug: string; names: Reco
   const [result, setResult] = useState<Result | null>(null);
   const [now, setNow] = useState(0);
   const saved = useRef(false);
+  const history = useAttempts();
+  const historyRef = useRef(history);
+  useEffect(() => {
+    historyRef.current = history;
+  }, [history]);
 
   function start() {
     const qs = makeDrill(slug, count, Date.now() % 2147483647);
@@ -53,6 +69,7 @@ export default function DrillClient({ slug, names }: { slug: string; names: Reco
   }
 
   function finish(r: Run) {
+    let reward: Reward | null = null;
     if (!saved.current) {
       saved.current = true;
       const by = new Map<string, Attempt>();
@@ -63,10 +80,23 @@ export default function DrillClient({ slug, names }: { slug: string; names: Reco
         if (r.picks[i] === q.answer) a.correct += 1;
         by.set(q.topic, a);
       });
-      recordAttempts([...by.values()]);
+      const fresh = [...by.values()];
+      const before = summarise(historyRef.current);
+      const after = summarise([...historyRef.current, ...fresh]);
+      const had = new Set(earned(before));
+      reward = {
+        xp: after.xp - before.xp,
+        levelUp: after.level > before.level ? after.level : null,
+        title: after.title,
+        newBadges: earned(after).filter((id) => !had.has(id)),
+        streak: after.streak,
+        streakGrew: after.streak > before.streak,
+        todayQuestions: after.todayQuestions,
+      };
+      recordAttempts(fresh);
     }
     setRun(null);
-    setResult({ qs: r.qs, picks: r.picks, times: r.times, limit: r.limit, mode: r.mode });
+    setResult({ qs: r.qs, picks: r.picks, times: r.times, limit: r.limit, mode: r.mode, reward });
   }
 
   // Leave the current question (answer = pick, null if skipped/timed out) and go on.
@@ -194,6 +224,8 @@ export default function DrillClient({ slug, names }: { slug: string; names: Reco
           </div>
         </div>
 
+        {result.reward && <RewardCard reward={result.reward} />}
+
         <h2 className="mt-8 text-sm font-bold tracking-widest text-[var(--label)]">REVIEW</h2>
         <ol className="mt-4 space-y-5">
           {result.qs.map((q, i) => {
@@ -290,6 +322,42 @@ export default function DrillClient({ slug, names }: { slug: string; names: Reco
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function RewardCard({ reward }: { reward: Reward }) {
+  const badges = reward.newBadges.map((id) => BADGES.find((b) => b.id === id)!).filter(Boolean);
+  return (
+    <div className="pop-in mt-5 rounded-[20px] border-2 border-[var(--ochre)] bg-[var(--bg-raised)] p-6">
+      <p className="text-xs font-bold tracking-widest text-[var(--ochre)]">EARNED</p>
+      <p className="mt-2 text-3xl font-bold text-[var(--ink)]">+{reward.xp} XP</p>
+      {reward.levelUp && (
+        <p className="mt-2 font-bold text-[var(--sage)]">
+          Level up! You are now level {reward.levelUp}: {reward.title}
+        </p>
+      )}
+      <p className="mt-2 text-sm text-[var(--ink-dim)]">
+        {reward.streak > 0 && (
+          <>
+            {reward.streak}-day streak{reward.streakGrew ? " and growing" : ""} ·{" "}
+          </>
+        )}
+        {reward.todayQuestions} question{reward.todayQuestions === 1 ? "" : "s"} today
+      </p>
+      {badges.length > 0 && (
+        <div className="mt-4">
+          <p className="text-xs font-bold tracking-widest text-[var(--label)]">NEW BADGE{badges.length > 1 ? "S" : ""}</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {badges.map((b) => (
+              <li key={b.id} className="rounded-xl border-2 border-[var(--ochre)] px-3 py-1.5 text-sm">
+                <span className="font-bold text-[var(--ink)]">{b.name}</span>{" "}
+                <span className="text-[var(--ink-dim)]">· {b.how}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
