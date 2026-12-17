@@ -77,6 +77,12 @@ export default function RootLayout({
               />
             </form>
             <Link
+              href="/arena"
+              className="sticker shrink-0 text-sm font-bold bg-[var(--ochre)] text-[var(--on-color)] rounded-xl px-3.5 py-1.5"
+            >
+              Arena
+            </Link>
+            <Link
               href="/todo"
               className="sticker shrink-0 text-sm font-bold bg-[var(--blue)] text-[var(--on-color)] rounded-xl px-3.5 py-1.5"
             >

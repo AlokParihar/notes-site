@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { BackPill } from "../ui";
+import { TOPICS, MIXED } from "@/lib/arena";
+import ArenaHome from "./arena-home";
+
+export const metadata: Metadata = {
+  title: "Practice Arena",
+  description:
+    "Aptitude practice with endless fresh questions, timed drills and a skill map. Saved on your device, no login.",
+};
+
+export default function ArenaPage() {
+  const topics = TOPICS.map((t) => ({ slug: t.slug, name: t.name, blurb: t.blurb }));
+  return (
+    <main className="flex-1 max-w-5xl w-full mx-auto px-6 pt-10 pb-20">
+      <BackPill href="/">← Home</BackPill>
+      <h1 className="mt-6 text-3xl md:text-5xl font-bold tracking-tight text-[var(--ink)]">
+        Practice Arena
+      </h1>
+      <p className="mt-3 max-w-xl text-[var(--ink-dim)]">
+        Aptitude drills with fresh questions every time, a timer, and the working
+        for every answer. Your skill map is saved on this device only.
+      </p>
+      <ArenaHome topics={topics} mixed={MIXED} />
+    </main>
+  );
+}

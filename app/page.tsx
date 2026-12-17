@@ -102,7 +102,19 @@ export default function Home() {
       <SemesterTabs data={data} initial={CURRENT_SEMESTER} />
 
       {/* ---------- Archive + College ---------- */}
-      <section className="max-w-5xl mx-auto px-6 py-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="max-w-5xl mx-auto px-6 py-10 grid gap-6 md:grid-cols-2">
+        <Link
+          href="/arena"
+          className="sticker flex flex-col min-h-[190px] rounded-[22px] p-6 bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] !shadow-[6px_6px_0_var(--ochre)]"
+        >
+          <span className="text-xs font-bold tracking-widest text-[var(--ochre)]">PLACEMENT PREP</span>
+          <span className="mt-3 text-3xl font-bold tracking-tight">Practice Arena</span>
+          <span className="mt-2 text-sm leading-relaxed text-[var(--ink-dim)]">
+            Aptitude drills with fresh questions every time, a timer, full working and a skill map of
+            your weak spots. Saved on your device.
+          </span>
+        </Link>
+
         <Link
           href="/archive"
           className="sticker flex flex-col min-h-[190px] rounded-[22px] p-6 bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] !shadow-[6px_6px_0_var(--terra)]"
