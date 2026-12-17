@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
@@ -20,7 +19,9 @@ const SITE_DESCRIPTION =
   "Syllabus, previous-year papers and notes for RGPV CSE subjects, plus DSA practice and interview guides — worked through once and kept here.";
 
 export const metadata: Metadata = {
+  // Lets pages use relative URLs for link previews.
   metadataBase: new URL(SITE_URL),
+  // Pages that set a title get " | The Inner Sanctum" added; the homepage uses `default`.
   title: {
     default: "The Inner Sanctum — memory map",
     template: `%s | ${SITE_NAME}`,
@@ -44,17 +45,8 @@ export default function RootLayout({
     <html lang="en" className="h-full">
       <body className="min-h-full flex flex-col">
         <div className="w-full max-w-5xl mx-auto px-6 pt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-
-          {/* Top left: Home and college portals */}
+          {/* Top left: quick ways to the college portals (open in a new tab) */}
           <div className="flex items-center gap-2">
-
-            <Link
-              href="/"
-              className="sticker shrink-0 text-sm font-bold bg-[var(--blue)] text-[var(--on-color)] rounded-xl px-3.5 py-1.5"
-            >
-              HOME
-            </Link>
-
             <a
               href={MILE_URL}
               target="_blank"
@@ -63,7 +55,6 @@ export default function RootLayout({
             >
               MILE ↗
             </a>
-
             <a
               href={POD_URL}
               target="_blank"
@@ -73,16 +64,10 @@ export default function RootLayout({
               POD ↗
             </a>
           </div>
-
-          {/* Search and other navigation */}
+          {/* Wraps under the portal buttons on narrow phones */}
           <div className="flex flex-1 min-w-[13rem] items-center justify-end gap-3">
-
-            <form
-              action="/search"
-              method="get"
-              role="search"
-              className="flex-1 min-w-0 sm:flex-none"
-            >
+            {/* Plain GET form: works even before JavaScript loads. */}
+            <form action="/search" method="get" role="search" className="flex-1 min-w-0 sm:flex-none">
               <input
                 type="search"
                 name="q"
@@ -91,21 +76,18 @@ export default function RootLayout({
                 className="w-full min-w-0 sm:w-60 bg-[var(--bg-raised)] border-2 border-[var(--rule-bright)] rounded-xl px-3.5 py-1.5 text-sm text-[var(--ink)] placeholder:text-[var(--label)] focus:outline-none focus:border-[var(--amber)]"
               />
             </form>
-
             <Link
               href="/arena"
               className="sticker shrink-0 text-sm font-bold bg-[var(--ochre)] text-[var(--on-color)] rounded-xl px-3.5 py-1.5"
             >
               Arena
             </Link>
-
             <Link
               href="/todo"
               className="sticker shrink-0 text-sm font-bold bg-[var(--blue)] text-[var(--on-color)] rounded-xl px-3.5 py-1.5"
             >
               To-do
             </Link>
-
             <a
               href={FEEDBACK_URL}
               target="_blank"
@@ -116,12 +98,9 @@ export default function RootLayout({
             </a>
           </div>
         </div>
-
         {children}
-
         <GoatCounter />
         <MusicDisc />
-
         <footer className="w-full max-w-5xl mx-auto px-6 py-6 mt-auto border-t border-[var(--rule)]">
           <p className="text-xs leading-relaxed text-[var(--label)]">
             Anonymous visit counts, no cookies.{" "}
