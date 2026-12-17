@@ -66,16 +66,6 @@ export default function RootLayout({
           </div>
           {/* Wraps under the portal buttons on narrow phones */}
           <div className="flex flex-1 min-w-[13rem] items-center justify-end gap-3">
-            {/* Plain GET form: works even before JavaScript loads. */}
-            <form action="/search" method="get" role="search" className="flex-1 min-w-0 sm:flex-none">
-              <input
-                type="search"
-                name="q"
-                placeholder="search…"
-                aria-label="Search the site"
-                className="w-full min-w-0 sm:w-60 bg-[var(--bg-raised)] border-2 border-[var(--rule-bright)] rounded-xl px-3.5 py-1.5 text-sm text-[var(--ink)] placeholder:text-[var(--label)] focus:outline-none focus:border-[var(--amber)]"
-              />
-            </form>
             <Link
               href="/arena"
               className="sticker shrink-0 text-sm font-bold bg-[var(--ochre)] text-[var(--on-color)] rounded-xl px-3.5 py-1.5"

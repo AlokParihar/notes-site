@@ -12,6 +12,9 @@ const SHORT_LABELS: Partial<Record<EntryKind, string>> = {
   books: "Books",
 };
 
+// Example searches. Plain suggestions, not usage data.
+const TRY_SEARCHING = ["AVL rotation", "pigeonhole principle", "encapsulation", "flip flop"];
+
 export default function Home() {
   const semesters = getSemesters();
 
@@ -62,6 +65,35 @@ export default function Home() {
           Syllabus, previous-year papers and the questions that keep coming
           back. So nobody has to ask twice.
         </p>
+        {/* A normal HTML form: pressing Search opens /search?q=... */}
+        <form action="/search" className="mt-8 mx-auto max-w-xl flex flex-wrap gap-3">
+          <input
+            type="search"
+            name="q"
+            aria-label="Search the site"
+            placeholder="Try: pigeonhole principle"
+            className="flex-1 min-w-[220px] rounded-2xl border-[2.5px] border-[var(--rule-bright)] bg-[var(--bg-raised)] px-4 py-3.5 text-base text-[var(--ink)] placeholder:text-[var(--label)] shadow-[5px_5px_0_var(--shadow)] focus:outline-none focus:border-[var(--amber)]"
+          />
+          <button
+            type="submit"
+            className="sticker rounded-2xl bg-[#cfc8b6] text-[var(--on-color)] font-bold px-7 py-3.5 cursor-pointer"
+          >
+            Search
+          </button>
+        </form>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          <span className="text-xs font-semibold text-[var(--label)]">Try searching:</span>
+          {TRY_SEARCHING.map((term) => (
+            <Link
+              key={term}
+              href={`/search?q=${encodeURIComponent(term)}`}
+              className="chip rounded-full border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] px-3.5 py-1.5 text-sm font-semibold text-[var(--ink)]"
+            >
+              {term}
+            </Link>
+          ))}
+        </div>
       </header>
 
       <SemesterTabs data={data} initial={CURRENT_SEMESTER} />
