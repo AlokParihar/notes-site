@@ -9,8 +9,6 @@ import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
 import Link from "next/link";
 import GoatCounter from "./goatcounter";
-import MusicDisc from "./music-disc";
-import { YOUTUBE_PLAYLIST, getPlaylistId } from "@/lib/music";
 import { FEEDBACK_URL, MILE_URL, POD_URL } from "@/lib/links";
 
 const SITE_URL = "https://notes-site-theta.vercel.app";
@@ -90,12 +88,6 @@ export default function RootLayout({
         </div>
         {children}
         <GoatCounter />
-        <MusicDisc />
-        <footer className="w-full max-w-5xl mx-auto px-6 py-6 mt-auto border-t border-[var(--rule)]">
-          <p className="text-xs leading-relaxed text-[var(--label)]">
-            Anonymous visit counts, no cookies.{" "}
-            {getPlaylistId(YOUTUBE_PLAYLIST) &&
-              "If you press play on the music, YouTube's player loads and may set its own. "}
             <a
               href={MILE_URL}
               target="_blank"
