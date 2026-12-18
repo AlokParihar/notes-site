@@ -98,8 +98,13 @@ export default function Home() {
 
       <SemesterTabs data={data} initial={CURRENT_SEMESTER} />
 
-      {/* ---------- Archive + College ---------- */}
+      {/* ---------- Practise, plan, college: the order you use them ---------- */}
       <section className="max-w-5xl mx-auto px-6 py-10 grid gap-6 md:grid-cols-2">
+        <div className="col-span-full">
+          <h2 className="text-sm font-bold tracking-widest text-[var(--label)]">NEXT: PRACTISE</h2>
+          <p className="mt-1 text-sm text-[var(--ink-dim)]">Studied a subject? Now build the skills companies test.</p>
+        </div>
+
         <Link
           href="/arena"
           className="sticker flex flex-col min-h-[190px] rounded-[22px] p-6 bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] !shadow-[6px_6px_0_var(--ochre)]"
@@ -122,6 +127,11 @@ export default function Home() {
             Speak out loud with a timer and record yourself, and rewrite weak emails and messages. Stays on your device.
           </span>
         </Link>
+
+        <div className="col-span-full">
+          <h2 className="text-sm font-bold tracking-widest text-[var(--label)]">THEN: PLAN AND GO DEEPER</h2>
+          <p className="mt-1 text-sm text-[var(--ink-dim)]">Keep track of what is left, and learn beyond the syllabus.</p>
+        </div>
 
         <Link
           href="/archive"
@@ -178,10 +188,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <footer className="max-w-5xl mx-auto px-6 pt-6 pb-4">
-        <p className="text-xs text-[var(--label)]">compiled with love.</p>
-      </footer>
     </main>
   );
 }
