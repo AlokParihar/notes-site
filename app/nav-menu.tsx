@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BRAND } from "@/lib/brand";
 import { FEEDBACK_URL, MILE_URL, POD_URL } from "@/lib/links";
 
@@ -40,6 +40,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
 
 export default function NavMenu() {
   const [open, setOpen] = useState(false);
+  const pointer = useRef<string>("mouse"); // "mouse" opens on hover, "touch" opens on tap
 
   useEffect(() => {
     if (!open) return;
@@ -48,33 +49,43 @@ export default function NavMenu() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const hover = (e: React.PointerEvent, on: boolean) => {
+    if (e.pointerType === "mouse") setOpen(on);
+  };
+
   return (
-    <div className="relative z-40 w-full max-w-5xl mx-auto px-6 pt-4 flex items-center justify-between gap-3">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls="site-menu"
-        className="sticker text-sm font-bold bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] rounded-xl px-4 py-1.5"
+    <div className="relative z-40 w-full flex justify-end px-3 pt-3">
+      {/* name on top, Menu right under it; hovering either opens the list */}
+      <div
+        className="relative flex flex-col items-end gap-2"
+        onPointerEnter={(e) => hover(e, true)}
+        onPointerLeave={(e) => hover(e, false)}
       >
-        {open ? "✕ Close" : "☰ Menu"}
-      </button>
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className="sticker text-sm font-bold bg-[var(--ochre)] text-[var(--on-color)] rounded-xl px-4 py-1.5 tracking-wide"
+        >
+          {BRAND}
+        </Link>
+        <button
+          onPointerDown={(e) => (pointer.current = e.pointerType)}
+          onClick={() => {
+            if (pointer.current !== "mouse") setOpen((v) => !v);
+          }}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          className="sticker text-sm font-bold bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] rounded-xl px-4 py-1.5"
+        >
+          {open ? "✕ Menu" : "☰ Menu"}
+        </button>
 
-      <Link
-        href="/"
-        onClick={() => setOpen(false)}
-        className="sticker text-sm font-bold bg-[var(--ochre)] text-[var(--on-color)] rounded-xl px-4 py-1.5 tracking-wide"
-      >
-        {BRAND}
-      </Link>
-
-      {open && (
-        <>
-          {/* click anywhere outside to close */}
-          <button aria-label="Close menu" className="fixed inset-0 z-0 cursor-default" onClick={() => setOpen(false)} />
+        {open && (
           <nav
             id="site-menu"
-            className="pop-in absolute left-6 right-6 sm:right-auto sm:w-[22rem] top-full mt-2 z-10 max-h-[80vh] overflow-y-auto rounded-[20px] border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-4 shadow-[6px_6px_0_var(--shadow)]"
+            className="pop-in absolute right-0 top-full pt-2 z-10 w-[min(22rem,calc(100vw-1.5rem))]"
           >
+            <div className="max-h-[75vh] overflow-y-auto rounded-[20px] border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-4 shadow-[6px_6px_0_var(--shadow)]">
             {GROUPS.map((g) => (
               <div key={g.title} className="mb-3 last:mb-0">
                 <p className="px-2 text-xs font-bold tracking-widest text-[var(--label)]">{g.title}</p>
@@ -112,9 +123,13 @@ export default function NavMenu() {
                 </ul>
               </div>
             ))}
+            </div>
           </nav>
-        </>
-      )}
+        )}
+      </div>
+
+      {/* tap anywhere outside to close (phones) */}
+      {open && <button aria-label="Close menu" className="fixed inset-0 -z-10 cursor-default" onClick={() => setOpen(false)} />}
     </div>
   );
 }

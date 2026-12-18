@@ -191,7 +191,6 @@ body {
 }
 
 /* ---------- smoothness ---------- */
-html { scroll-behavior: smooth; }
 
 /* Each page fades in softly when you navigate (see app/template.tsx). */
 .page-enter { animation: page-in 220ms ease-out both; }
@@ -207,7 +206,6 @@ a, button { transition: transform 120ms ease, box-shadow 120ms ease, border-colo
 
 /* People who ask their device for less motion get none. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .page-enter, .pop-in { animation: none; }
   .bar-grow, a, button { transition: none; }
 }
