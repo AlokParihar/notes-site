@@ -9,7 +9,6 @@ import "@fontsource/jetbrains-mono/latin-700.css";
 import "./globals.css";
 import Link from "next/link";
 import GoatCounter from "./goatcounter";
-import MusicDisc from "./music-disc";
 import { YOUTUBE_PLAYLIST, getPlaylistId } from "@/lib/music";
 import { FEEDBACK_URL, MILE_URL, POD_URL } from "@/lib/links";
 
@@ -47,6 +46,12 @@ export default function RootLayout({
         <div className="w-full max-w-5xl mx-auto px-6 pt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
           {/* Top left: quick ways to the college portals (open in a new tab) */}
           <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              className="sticker shrink-0 text-sm font-bold bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] rounded-xl px-3.5 py-1.5"
+            >
+              Home
+            </Link>
             <a
               href={MILE_URL}
               target="_blank"
@@ -96,7 +101,6 @@ export default function RootLayout({
         </div>
         {children}
         <GoatCounter />
-        <MusicDisc />
         <footer className="w-full max-w-5xl mx-auto px-6 py-6 mt-auto border-t border-[var(--rule)]">
           <p className="text-xs leading-relaxed text-[var(--label)]">
             Anonymous visit counts, no cookies.{" "}
