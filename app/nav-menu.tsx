@@ -14,26 +14,59 @@ const GROUPS: { title: string; items: Item[] }[] = [
     items: [
       { label: "Home", href: "/", hint: "Pick your semester and subject" },
       { label: "Search", href: "/search", hint: "Find any topic or question" },
-      { label: "Archive", href: "/archive", hint: "DSA practice and interview guides" },
+      {
+        label: "Archive",
+        href: "/archive",
+        hint: "DSA practice and interview guides",
+      },
     ],
   },
   {
     title: "PRACTISE",
     items: [
-      { label: "Practice Arena", href: "/arena", hint: "Aptitude drills, XP and streaks" },
-      { label: "Communication Lab", href: "/comm", hint: "Speaking and writing practice" },
+      {
+        label: "Practice Arena",
+        href: "/arena",
+        hint: "Aptitude drills, XP and streaks",
+      },
+      {
+        label: "Communication Lab",
+        href: "/comm",
+        hint: "Speaking and writing practice",
+      },
     ],
   },
   {
     title: "PLAN",
-    items: [{ label: "To-do list", href: "/todo", hint: "What to do next, with dates" }],
+    items: [
+      {
+        label: "To-do list",
+        href: "/todo",
+        hint: "What to do next, with dates",
+      },
+    ],
   },
   {
     title: "COLLEGE",
     items: [
-      { label: "MILE", href: MILE_URL, hint: "Opens in a new tab", external: true },
-      { label: "POD", href: POD_URL, hint: "Opens in a new tab", external: true },
-      { label: "Give feedback", href: FEEDBACK_URL, hint: "Report a mistake or ask for something", external: true },
+      {
+        label: "MILE",
+        href: MILE_URL,
+        hint: "Opens in a new tab",
+        external: true,
+      },
+      {
+        label: "POD",
+        href: POD_URL,
+        hint: "Opens in a new tab",
+        external: true,
+      },
+      {
+        label: "Give feedback",
+        href: FEEDBACK_URL,
+        hint: "Report a mistake or ask for something",
+        external: true,
+      },
     ],
   },
 ];
@@ -56,11 +89,7 @@ export default function NavMenu() {
   return (
     <div className="relative z-40 w-full flex justify-start px-3 pt-3">
       {/* name on top, Menu right under it; hovering either opens the list */}
-      <div
-        className="relative flex flex-col items-start gap-2"
-        onPointerEnter={(e) => hover(e, true)}
-        onPointerLeave={(e) => hover(e, false)}
-      >
+      <div className="relative flex flex-col items-start gap-2">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -68,68 +97,89 @@ export default function NavMenu() {
         >
           {BRAND}
         </Link>
-        <button
-          onPointerDown={(e) => (pointer.current = e.pointerType)}
-          onClick={() => {
-            if (pointer.current !== "mouse") setOpen((v) => !v);
-          }}
-          aria-expanded={open}
-          aria-controls="site-menu"
-          className="sticker text-sm font-bold bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] rounded-xl px-4 py-1.5"
+        {/* hover area = only the Menu button and its list, not the name above */}
+        <div
+          className="relative flex flex-col items-start"
+          onPointerEnter={(e) => hover(e, true)}
+          onPointerLeave={(e) => hover(e, false)}
         >
-          {open ? "✕ Menu" : "☰ Menu"}
-        </button>
-
-        {open && (
-          <nav
-            id="site-menu"
-            className="pop-in absolute left-0 top-full pt-2 z-10 w-[min(22rem,calc(100vw-1.5rem))]"
+          <button
+            onPointerDown={(e) => (pointer.current = e.pointerType)}
+            onClick={() => {
+              if (pointer.current !== "mouse") setOpen((v) => !v);
+            }}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            className="sticker text-sm font-bold bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] rounded-xl px-4 py-1.5"
           >
-            <div className="max-h-[75vh] overflow-y-auto rounded-[20px] border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-4 shadow-[6px_6px_0_var(--shadow)]">
-            {GROUPS.map((g) => (
-              <div key={g.title} className="mb-3 last:mb-0">
-                <p className="px-2 text-xs font-bold tracking-widest text-[var(--label)]">{g.title}</p>
-                <ul className="mt-1">
-                  {g.items.map((it) => {
-                    const inner = (
-                      <>
-                        <span className="font-bold text-[var(--ink)]">
-                          {it.label}
-                          {it.external ? " ↗" : ""}
-                        </span>
-                        <span className="block text-xs text-[var(--ink-dim)]">{it.hint}</span>
-                      </>
-                    );
-                    return (
-                      <li key={it.label}>
-                        {it.external ? (
-                          <a
-                            href={it.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setOpen(false)}
-                            className="block rounded-lg px-2 py-2 hover:bg-[var(--bg-inset)]"
-                          >
-                            {inner}
-                          </a>
-                        ) : (
-                          <Link href={it.href} onClick={() => setOpen(false)} className="block rounded-lg px-2 py-2 hover:bg-[var(--bg-inset)]">
-                            {inner}
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
+            {open ? "✕ Menu" : "☰ Menu"}
+          </button>
+
+          {open && (
+            <nav
+              id="site-menu"
+              className="pop-in absolute left-0 top-full pt-2 z-10 w-[min(22rem,calc(100vw-1.5rem))]"
+            >
+              <div className="max-h-[75vh] overflow-y-auto rounded-[20px] border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-4 shadow-[6px_6px_0_var(--shadow)]">
+                {GROUPS.map((g) => (
+                  <div key={g.title} className="mb-3 last:mb-0">
+                    <p className="px-2 text-xs font-bold tracking-widest text-[var(--label)]">
+                      {g.title}
+                    </p>
+                    <ul className="mt-1">
+                      {g.items.map((it) => {
+                        const inner = (
+                          <>
+                            <span className="font-bold text-[var(--ink)]">
+                              {it.label}
+                              {it.external ? " ↗" : ""}
+                            </span>
+                            <span className="block text-xs text-[var(--ink-dim)]">
+                              {it.hint}
+                            </span>
+                          </>
+                        );
+                        return (
+                          <li key={it.label}>
+                            {it.external ? (
+                              <a
+                                href={it.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setOpen(false)}
+                                className="block rounded-lg px-2 py-2 hover:bg-[var(--bg-inset)]"
+                              >
+                                {inner}
+                              </a>
+                            ) : (
+                              <Link
+                                href={it.href}
+                                onClick={() => setOpen(false)}
+                                className="block rounded-lg px-2 py-2 hover:bg-[var(--bg-inset)]"
+                              >
+                                {inner}
+                              </Link>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
-            </div>
-          </nav>
-        )}
+            </nav>
+          )}
+        </div>
       </div>
 
       {/* tap anywhere outside to close (phones) */}
-      {open && <button aria-label="Close menu" className="fixed inset-0 -z-10 cursor-default" onClick={() => setOpen(false)} />}
+      {open && (
+        <button
+          aria-label="Close menu"
+          className="fixed inset-0 -z-10 cursor-default"
+          onClick={() => setOpen(false)}
+        />
+      )}
     </div>
   );
 }
