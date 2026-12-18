@@ -54,10 +54,10 @@ export default function NavMenu() {
   };
 
   return (
-    <div className="relative z-40 w-full flex justify-end px-3 pt-3">
+    <div className="relative z-40 w-full flex justify-start px-3 pt-3">
       {/* name on top, Menu right under it; hovering either opens the list */}
       <div
-        className="relative flex flex-col items-end gap-2"
+        className="relative flex flex-col items-start gap-2"
         onPointerEnter={(e) => hover(e, true)}
         onPointerLeave={(e) => hover(e, false)}
       >
@@ -83,7 +83,7 @@ export default function NavMenu() {
         {open && (
           <nav
             id="site-menu"
-            className="pop-in absolute right-0 top-full pt-2 z-10 w-[min(22rem,calc(100vw-1.5rem))]"
+            className="pop-in absolute left-0 top-full pt-2 z-10 w-[min(22rem,calc(100vw-1.5rem))]"
           >
             <div className="max-h-[75vh] overflow-y-auto rounded-[20px] border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-4 shadow-[6px_6px_0_var(--shadow)]">
             {GROUPS.map((g) => (
