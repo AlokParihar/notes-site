@@ -291,6 +291,44 @@ const oracles: Record<string, (p: P, q: Question) => string> = {
     };
     return (subsets(p.men, p.m) * subsets(p.women, p.w)).toLocaleString("en-IN");
   },
+  // ---------- placement level ----------
+  "pl3-work": (p) => {
+    for (let t = 1; t <= 500; t++) if (Math.abs(t * ((1 / p.a + 1 / p.b + 1 / p.c) / 2) - 1) < 1e-9) return `${t} days`;
+    return "NOT FOUND";
+  },
+  "pl3-train": (p) => {
+    // speed in m/s from simulation of the two crossings
+    for (let kmh = 0.1; kmh <= 400; kmh += 0.1) {
+      const v = kmh / 3.6;
+      if (Math.abs(p.len / v - p.t1) < 1e-6 && Math.abs((p.len + p.plat) / v - p.t2) < 1e-6) return `${fmt(kmh)} km/h`;
+    }
+    return "NOT FOUND";
+  },
+  "pl3-ci": (p) => {
+    for (let a = 1; a <= 100000; a++) if (Math.abs(a / (1 + p.rate / 100) - p.a2) < 1e-6) return rupees(a);
+    return "NOT FOUND";
+  },
+  "pl3-replace": (p) => {
+    let milk = p.v;
+    for (let i = 0; i < 2; i++) milk -= (milk * p.x) / p.v;
+    return `${fmt(milk)} litres`;
+  },
+  "pl3-letters": (p) => {
+    const words = ["LEVEL", "BANANA", "SUCCESS", "COMMITTEE", "MISSISSIPPI", "APPLE", "LETTER", "BALLOON", "DADDY", "PEPPER"].filter((w) => w.length <= 8);
+    const w = words[p.wi];
+    const seen = new Set<string>();
+    const go = (cur: string, rest: string) => {
+      if (!rest) return void seen.add(cur);
+      for (let i = 0; i < rest.length; i++) if (rest.indexOf(rest[i]) === i) go(cur + rest[i], rest.slice(0, i) + rest.slice(i + 1));
+    };
+    go("", w);
+    return String(seen.size);
+  },
+  "pl3-markup": (p) => {
+    const price = 100 * (1 + p.m / 100) * (1 - p.d1 / 100) * (1 - p.d2 / 100);
+    const v = Number((price - 100).toFixed(2));
+    return `${fmt(Math.abs(v))}% ${v >= 0 ? "profit" : "loss"}`;
+  },
   "series-fib": (p) => {
     const xs = [p.x, p.y];
     while (xs.length < 7) xs.push(xs[xs.length - 1] + xs[xs.length - 2]);

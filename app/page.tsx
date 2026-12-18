@@ -113,6 +113,17 @@ export default function Home() {
         </Link>
 
         <Link
+          href="/comm"
+          className="sticker flex flex-col min-h-[190px] rounded-[22px] p-6 bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] !shadow-[6px_6px_0_var(--mauve)]"
+        >
+          <span className="text-xs font-bold tracking-widest text-[var(--mauve)]">PLACEMENT PREP</span>
+          <span className="mt-3 text-3xl font-bold tracking-tight">Communication Lab</span>
+          <span className="mt-2 text-sm leading-relaxed text-[var(--ink-dim)]">
+            Speak out loud with a timer and record yourself, and rewrite weak emails and messages. Stays on your device.
+          </span>
+        </Link>
+
+        <Link
           href="/archive"
           className="sticker flex flex-col min-h-[190px] rounded-[22px] p-6 bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)] !shadow-[6px_6px_0_var(--terra)]"
         >

@@ -40,7 +40,7 @@ export default function GoatCounter() {
       data-goatcounter={GOATCOUNTER_URL}
       // no_onload: we do the counting above, so the script must not also count on load.
       data-goatcounter-settings='{"no_onload": true}'
-      strategy="afterInteractive"
+      strategy="lazyOnload"
       onLoad={() => count(window.location.pathname)}
     />
   );
