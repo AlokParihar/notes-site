@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { accountsEnabled, getSupabase } from "@/lib/supabase";
+import { useSession } from "@/lib/use-session";
 import { BADGES, DAILY_GOAL, summarise, earned } from "@/lib/arena/rewards";
-import { useAttempts, statsFor, statusOf, clearAttempts } from "@/lib/arena/store";
+import { useAttempts, statsFor, statusOf, clearAttempts, exportCode, importCode, keepStorage } from "@/lib/arena/store";
 
 type T = { slug: string; name: string; blurb: string };
 
@@ -13,6 +15,26 @@ const COLOURS = ["var(--sage)", "var(--blue)", "var(--ochre)", "var(--mauve)", "
 export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) {
   const attempts = useAttempts();
   const [confirming, setConfirming] = useState(false);
+  const session = useSession();
+  const [code, setCode] = useState("");
+  const [note, setNote] = useState("");
+  useEffect(() => keepStorage(), []);
+
+  async function copyCode() {
+    const c = exportCode();
+    try {
+      await navigator.clipboard.writeText(c);
+      setNote("Progress code copied. Paste it somewhere safe, like Notes or WhatsApp to yourself.");
+    } catch {
+      setCode(c);
+      setNote("Copy the code from the box below.");
+    }
+  }
+  function restore() {
+    const n = importCode(code);
+    setNote(n < 0 ? "That code is not valid. Copy the whole thing." : `Restored. ${n} new drill${n === 1 ? "" : "s"} added.`);
+    if (n >= 0) setCode("");
+  }
 
   const sum = summarise(attempts);
   const have = new Set(earned(sum));
@@ -132,6 +154,71 @@ export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) 
         Accuracy is over your last 5 drills in each topic. Strong is 80% or more, needs work is
         under 60%.
       </p>
+      {accountsEnabled && (
+        <div className="mt-8 rounded-[20px] border-2 border-[var(--ochre)] bg-[var(--bg-raised)] p-5">
+          <p className="text-sm font-bold text-[var(--ink)]">Your account</p>
+          {session === "loading" ? (
+            <p className="mt-1 text-xs text-[var(--ink-dim)]">Checking…</p>
+          ) : session ? (
+            <>
+              <p className="mt-1 text-xs text-[var(--ink-dim)]">
+                Signed in as {session.user.email}. Your XP, streak and badges are saved to your account and
+                sync automatically on every device.
+              </p>
+              <button
+                onClick={() => getSupabase()?.auth.signOut()}
+                className="sticker mt-3 rounded-xl bg-[var(--bg-inset)] text-[var(--ink)] font-bold text-sm px-4 py-2 !border-[var(--rule-bright)]"
+              >
+                Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="mt-1 text-xs text-[var(--ink-dim)]">
+                Sign in to save your progress to your account. Whatever you have on this device is uploaded
+                the first time, so nothing is lost.
+              </p>
+              <button
+                onClick={() =>
+                  getSupabase()?.auth.signInWithOAuth({
+                    provider: "google",
+                    options: { redirectTo: `${window.location.origin}/arena` },
+                  })
+                }
+                className="sticker mt-3 rounded-xl bg-[var(--ochre)] text-[var(--on-color)] font-bold text-sm px-4 py-2"
+              >
+                Sign in with Google
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      <div className="mt-8 rounded-[20px] border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-5">
+        <p className="text-sm font-bold text-[var(--ink)]">Backup without an account</p>
+        <p className="mt-1 text-xs text-[var(--ink-dim)]">
+          Your XP, streak and badges live in this browser. Copy a progress code to keep a backup or move to
+          another phone, then paste it there. No login, nothing is sent to a server.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <button onClick={copyCode} className="sticker rounded-xl bg-[var(--ochre)] text-[var(--on-color)] font-bold text-sm px-4 py-2">
+            Copy my progress code
+          </button>
+        </div>
+        <textarea
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+          rows={2}
+          aria-label="Progress code"
+          placeholder="Paste a progress code here to restore"
+          className="mt-3 w-full rounded-xl border-2 border-[var(--rule-bright)] bg-[var(--bg-inset)] px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--label)] focus:outline-none focus:border-[var(--amber)]"
+        />
+        <button onClick={restore} disabled={!code.trim()} className="sticker mt-2 rounded-xl bg-[var(--bg-inset)] text-[var(--ink)] font-bold text-sm px-4 py-2 !border-[var(--rule-bright)] disabled:opacity-50">
+          Restore from code
+        </button>
+        {note && <p className="mt-2 text-xs text-[var(--sage)]" role="status">{note}</p>}
+      </div>
+
       {attempts.length > 0 && (
         <div className="mt-4">
           {confirming ? (

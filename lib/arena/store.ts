@@ -13,7 +13,7 @@ export type Attempt = {
 };
 
 const KEY = "inner-sanctum:arena";
-const CHANGE_EVENT = "arena-change";
+export const CHANGE_EVENT = "arena-change";
 const MAX_ATTEMPTS = 300;
 
 function readRaw(): string {
@@ -107,4 +107,53 @@ export function statusOf(s: TopicStats | null): "new" | "strong" | "ok" | "weak"
   if (s.accuracy >= 80) return "strong";
   if (s.accuracy < 60) return "weak";
   return "ok";
+}
+
+// ---------- backup: move your progress to another phone or browser ----------
+
+// A progress code is your history as text. Paste it on another device to continue.
+export function exportCode(): string {
+  const json = JSON.stringify({ v: 1, attempts: parseAttempts(readRaw()) });
+  return btoa(unescape(encodeURIComponent(json)));
+}
+
+// Adds the attempts from a code to this device's history (no duplicates).
+// Returns how many new drills were added, or -1 if the code is not valid.
+export function importCode(code: string): number {
+  try {
+    const data = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+    if (!data || data.v !== 1 || !Array.isArray(data.attempts)) return -1;
+    const incoming = parseAttempts(JSON.stringify(data.attempts));
+    const have = parseAttempts(readRaw());
+    const seen = new Set(have.map((a) => `${a.t}-${a.topic}`));
+    const fresh = incoming.filter((a) => !seen.has(`${a.t}-${a.topic}`));
+    save([...have, ...fresh].sort((a, b) => a.t - b.t));
+    return fresh.length;
+  } catch {
+    return -1;
+  }
+}
+
+// Asks the browser not to clear this site's saved data when space runs low.
+export function keepStorage() {
+  try {
+    void navigator.storage?.persist?.();
+  } catch {
+    // not supported: nothing to do
+  }
+}
+
+// ---------- used by account sync (app/auth-sync.tsx) ----------
+
+export function getAttemptsNow(): Attempt[] {
+  return parseAttempts(readRaw());
+}
+
+// Union of this device's history and another list (no duplicates). Returns how many were new.
+export function mergeAttempts(incoming: Attempt[]): number {
+  const have = parseAttempts(readRaw());
+  const seen = new Set(have.map((a) => `${a.t}-${a.topic}`));
+  const fresh = parseAttempts(JSON.stringify(incoming)).filter((a) => !seen.has(`${a.t}-${a.topic}`));
+  if (fresh.length > 0) save([...have, ...fresh].sort((a, b) => a.t - b.t));
+  return fresh.length;
 }

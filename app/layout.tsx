@@ -9,6 +9,7 @@ import "@fontsource/jetbrains-mono/latin-700.css";
 import "./globals.css";
 import GoatCounter from "./goatcounter";
 import NavMenu from "./nav-menu";
+import AuthSync from "./auth-sync";
 
 const SITE_URL = "https://notes-site-theta.vercel.app";
 const SITE_NAME = "The Inner Sanctum";
@@ -43,6 +44,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <NavMenu />
         {children}
+        <AuthSync />
         <GoatCounter />
       </body>
     </html>
