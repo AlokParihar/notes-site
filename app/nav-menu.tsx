@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BRAND } from "@/lib/brand";
-import { accountsEnabled, getSupabase } from "@/lib/supabase";
+import { accountsEnabled, getSupabase, signInWithGoogle } from "@/lib/supabase";
 import { useSession } from "@/lib/use-session";
 import { FEEDBACK_URL, MILE_URL, POD_URL } from "@/lib/links";
 
@@ -88,12 +88,7 @@ function AccountButton() {
   }
   return (
     <button
-      onClick={() =>
-        getSupabase()?.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: window.location.href },
-        })
-      }
+      onClick={() => signInWithGoogle(window.location.href)}
       className="sticker text-sm font-bold rounded-xl px-4 py-1.5 bg-[var(--sage)] text-[var(--on-color)]"
     >
       Sign in

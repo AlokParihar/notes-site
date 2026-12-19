@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { accountsEnabled, getSupabase } from "@/lib/supabase";
+import { accountsEnabled, getSupabase, signInWithGoogle } from "@/lib/supabase";
 import { useSession } from "@/lib/use-session";
 import { BADGES, DAILY_GOAL, summarise, earned } from "@/lib/arena/rewards";
 import { useAttempts, statsFor, statusOf, clearAttempts, exportCode, importCode, keepStorage } from "@/lib/arena/store";
@@ -179,12 +179,7 @@ export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) 
                 the first time, so nothing is lost.
               </p>
               <button
-                onClick={() =>
-                  getSupabase()?.auth.signInWithOAuth({
-                    provider: "google",
-                    options: { redirectTo: `${window.location.origin}/arena` },
-                  })
-                }
+                onClick={() => signInWithGoogle(`${window.location.origin}/arena`)}
                 className="sticker mt-3 rounded-xl bg-[var(--ochre)] text-[var(--on-color)] font-bold text-sm px-4 py-2"
               >
                 Sign in with Google
