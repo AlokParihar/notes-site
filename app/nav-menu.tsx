@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { BRAND } from "@/lib/brand";
+import { accountsEnabled, getSupabase } from "@/lib/supabase";
+import { useSession } from "@/lib/use-session";
 import { FEEDBACK_URL, MILE_URL, POD_URL } from "@/lib/links";
 
 type Item = { label: string; href: string; hint: string; external?: boolean };
@@ -70,6 +72,34 @@ const GROUPS: { title: string; items: Item[] }[] = [
     ],
   },
 ];
+
+// Top right: "Sign in" when signed out, the account letter + "Sign out" when signed in.
+function AccountButton() {
+  const session = useSession();
+  if (!accountsEnabled || session === "loading") return null;
+  const cls =
+    "sticker text-sm font-bold rounded-xl px-4 py-1.5 bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)]";
+  if (session) {
+    return (
+      <button onClick={() => getSupabase()?.auth.signOut()} className={cls} title={session.user.email ?? ""}>
+        Sign out
+      </button>
+    );
+  }
+  return (
+    <button
+      onClick={() =>
+        getSupabase()?.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: window.location.href },
+        })
+      }
+      className="sticker text-sm font-bold rounded-xl px-4 py-1.5 bg-[var(--sage)] text-[var(--on-color)]"
+    >
+      Sign in
+    </button>
+  );
+}
 
 export default function NavMenu() {
   const [open, setOpen] = useState(false);
@@ -170,6 +200,10 @@ export default function NavMenu() {
             </nav>
           )}
         </div>
+      </div>
+
+      <div className="absolute right-3 top-3">
+        <AccountButton />
       </div>
 
       {/* tap anywhere outside to close (phones) */}
