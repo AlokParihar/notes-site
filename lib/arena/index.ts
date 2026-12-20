@@ -12,6 +12,8 @@ import { numbers } from "./topics/numbers";
 import { placement } from "./topics/placement";
 import { probability } from "./topics/probability";
 
+import { ADVANCED_SLUG, makeAdvancedDrill } from "./advanced";
+export { ADVANCED_INFO, ADVANCED_SLUG, usableAdvanced } from "./advanced";
 export type { Question, Topic } from "./core";
 
 export const TOPICS: Topic[] = [percentages, ratioTopic, work, speed, profit, series, averages, interest, numbers, probability, placement];
@@ -39,6 +41,7 @@ function poolFor(slug: string): Pool {
 // Makes `count` questions. Question types are used in rotation so you don't get
 // the same kind of question five times in a row, and no prompt repeats.
 export function makeDrill(slug: string, count: number, seed: number): Question[] {
+  if (slug === ADVANCED_SLUG) return makeAdvancedDrill(count, seed);
   const pool = poolFor(slug);
   if (pool.length === 0) return [];
   const r: Rng = makeRng(seed);

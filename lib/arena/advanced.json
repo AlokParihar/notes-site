@@ -1,0 +1,226 @@
+[
+ {
+  "id": "tcs-nqt-1",
+  "topic": "Compound interest",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "A sum of Rs 7500 amounts to Rs 9075 at 10% p.a. in a certain time, when the interest is compounding annually. What is the amount (in Rs) of the same sum at the same rate for 6/5th of the earlier time?",
+  "options": [
+   "9412",
+   "9427",
+   "9680",
+   "9580"
+  ],
+  "answer": 1,
+  "solution": "9075 ÷ 7500 = 1.21 = 1.1², so the time is 2 years.\n6/5 of 2 years = 2.4 years.\nAmount = 7500 × 1.1^2.4 ≈ 9427.7, so the nearest option is 9427.",
+  "verified": "claude",
+  "note": "Needs the exact compound formula for a fractional year; a 'CI for 2 years + SI for 0.4 year' method gives 9438, which is not an option."
+ },
+ {
+  "id": "tcs-nqt-2",
+  "topic": "Averages",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "The average weight of some students in a class is 62 kg. If 8 students of average weight 55 kg leave and 13 students of average weight 65 kg join, the average weight of the class becomes 63.9 kg. How many students were there initially?",
+  "options": [
+   "45",
+   "55",
+   "40",
+   "50"
+  ],
+  "answer": 0,
+  "solution": "Let n be the initial number.\nTotal now = 62n − 8×55 + 13×65 = 62n + 405\nStudents now = n + 5\n(62n + 405) = 63.9(n + 5)\n1.9n = 85.5, so n = 45.",
+  "verified": "claude",
+  "note": ""
+ },
+ {
+  "id": "tcs-nqt-3",
+  "topic": "Time and work",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "Ramesh can complete a work in 20 days. Mohan is 66.67% as efficient as Ramesh. They work together, then Ramesh leaves, and Mohan finishes the rest in 10 days. After how many days did Ramesh leave?",
+  "options": [
+   "10 days",
+   "6.5 days",
+   "8.5 days",
+   "8 days"
+  ],
+  "answer": 3,
+  "solution": "Ramesh's rate = 1/20. Mohan = 2/3 of that = 1/30.\nTogether = 1/20 + 1/30 = 1/12 per day.\nMohan alone for 10 days does 10/30 = 1/3.\nLeft for the pair = 2/3, which takes (2/3) ÷ (1/12) = 8 days.",
+  "verified": "claude",
+  "note": ""
+ },
+ {
+  "id": "tcs-nqt-4",
+  "topic": "Number system",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "When a number x is divided by 9, the remainder is 6. When the same number is divided by 21, the remainder is 12. If x lies between 250 and 400, what is the sum of all possible values of x?",
+  "options": [
+   "1107",
+   "855",
+   "1044",
+   "666"
+  ],
+  "answer": null,
+  "solution": "x = 21k + 12 and x ≡ 6 (mod 9) gives x = 63m + 33.\nIn the range 250 to 400: 285 and 348, whose sum is 633.",
+  "verified": "unresolved",
+  "note": "None of the four options equals 633, so the question or its options look wrong. Not used in drills until checked against the original."
+ },
+ {
+  "id": "tcs-nqt-5",
+  "topic": "Probability",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "A bag contains x+5 yellow balls, 2x+1 blue balls and some red balls. If two balls are drawn one after another without replacement, the probability of getting a red and a blue ball is 1/6. The total number of balls is 4(x+2). Find the number of red balls.",
+  "options": [
+   "8",
+   "4",
+   "6",
+   "5"
+  ],
+  "answer": 1,
+  "solution": "Total = 4x + 8, yellow + blue = 3x + 6, so red = x + 2.\nP(red and blue, either order) = 2 × (x+2)(2x+1) ÷ [(4x+8)(4x+7)] = 1/6.\nTrying x = 2 gives red = 4, blue = 5, total = 16: 2×4×5 ÷ (16×15) = 40/240 = 1/6. ✓",
+  "verified": "claude",
+  "note": ""
+ },
+ {
+  "id": "tcs-nqt-6",
+  "topic": "Algebra",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "Taxi charges are a fixed charge plus a charge per kilometre. For 72 km a person pays 1107, and for 55 km he pays 898. What will he pay for 45 km?",
+  "options": [
+   "Rs. 826",
+   "Rs. 740",
+   "Rs. 693",
+   "Rs. 774"
+  ],
+  "answer": null,
+  "solution": "Rate per km = (1107 − 898) ÷ (72 − 55) = 209/17 ≈ 12.29.\nFor 45 km: 898 − 10 × 12.29 ≈ 775.06.",
+  "verified": "unresolved",
+  "note": "The rate is not a whole number and no option is exact (nearest is 774), so the numbers in the question look mistyped. Not used in drills until checked."
+ },
+ {
+  "id": "tcs-nqt-7",
+  "topic": "Time and work",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "C can complete the work alone in 60 days. A and B take 40% and 75% more time than C. The work was started by A and B, and C worked with A on every third day. In how many days will the work be completed?",
+  "options": [
+   "16 4/5",
+   "48 1/4",
+   "16 1/4",
+   "48 4/5"
+  ],
+  "answer": null,
+  "solution": "A alone = 84 days, B alone = 105 days.\nThe wording of 'C worked with A on every third day' can be read more than one way, and the readings give 37 1/3 or 42 days, neither of which is an option.",
+  "verified": "unresolved",
+  "note": "Ambiguous wording and no matching option. Not used in drills until checked against the original."
+ },
+ {
+  "id": "tcs-nqt-8",
+  "topic": "Speed and distance",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "A and B start from the same point and cover equal distances. A travels by car and covers the distance in 3 hours at 50 km/h. B travels by bus, which stops for 10 minutes after every 10 km. How long will the bus take if its speed is 40% less than the car's?",
+  "options": [
+   "6 h 40 min",
+   "7 h",
+   "7 h 30 min",
+   "7 h 20 min"
+  ],
+  "answer": 3,
+  "solution": "Distance = 3 × 50 = 150 km.\nBus speed = 50 × 0.6 = 30 km/h, so driving time = 5 h.\nStops: after every 10 km, but not at the end, so 14 stops × 10 min = 140 min = 2 h 20 min.\nTotal = 5 h + 2 h 20 min = 7 h 20 min.",
+  "verified": "claude",
+  "note": ""
+ },
+ {
+  "id": "tcs-nqt-9",
+  "topic": "Simple interest",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "A sum lent at 15% p.a. simple interest for x years amounted to 17,600. The same sum lent at 18% p.a. simple interest for (x + 2.5) years amounted to 24,320. What are x and the sum?",
+  "options": [
+   "2.5 and 12500",
+   "2.5 and 12800",
+   "2 and 12500",
+   "3.5 and 12800"
+  ],
+  "answer": 1,
+  "solution": "Sum × (1 + 0.15x) = 17600 and Sum × (1 + 0.18(x + 2.5)) = 24320.\nTrying x = 2.5, sum = 12800: 12800 × 1.375 = 17600 ✓ and 12800 × (1 + 0.18 × 5) = 12800 × 1.9 = 24320 ✓.",
+  "verified": "claude",
+  "note": ""
+ },
+ {
+  "id": "tcs-nqt-10",
+  "topic": "Profit and loss",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "Raj sold his bat at x% profit after giving a discount of x%. The marked price was Rs. 2,400 more than the cost price, and the selling price was Rs. 900 more than the cost price. Find 4x.",
+  "options": [
+   "100",
+   "50",
+   "40",
+   "200"
+  ],
+  "answer": 0,
+  "solution": "Let cost price = C. Marked = C + 2400, selling = C + 900.\nSelling = C(1 + x/100) so C·x/100 = 900.\nSelling = Marked(1 − x/100): C + 900 = (C + 2400)(1 − x/100).\nSolving gives C = 3600 and x = 25, so 4x = 100.",
+  "verified": "claude",
+  "note": ""
+ },
+ {
+  "id": "tcs-nqt-11",
+  "topic": "Averages",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "If the average of five consecutive odd numbers is 27, what is the sum of the largest number and the average?",
+  "options": [
+   "63",
+   "62",
+   "61",
+   "58"
+  ],
+  "answer": 3,
+  "solution": "The five odd numbers centre on 27: 23, 25, 27, 29, 31.\nLargest = 31, average = 27, sum = 58.",
+  "verified": "claude",
+  "note": ""
+ },
+ {
+  "id": "tcs-nqt-12",
+  "topic": "Speed and distance",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "A car covers the distance between two points in 45 minutes. If its speed is reduced by 5 km/h, the time increases to 48 minutes. What is the distance?",
+  "options": [
+   "55 km",
+   "50 km",
+   "60 km",
+   "45 km"
+  ],
+  "answer": 2,
+  "solution": "Let speed = v km/h. Distance = v × 3/4 = (v − 5) × 4/5.\n0.75v = 0.8v − 4, so v = 80 km/h.\nDistance = 80 × 0.75 = 60 km.",
+  "verified": "claude",
+  "note": ""
+ },
+ {
+  "id": "tcs-nqt-13",
+  "topic": "Compound interest",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "A sum of money invested at 20% per annum, compounded half-yearly, amounts to Rs 1,331 after a year. What sum was invested?",
+  "options": [
+   "1,120",
+   "1,110",
+   "1,100",
+   "1,125"
+  ],
+  "answer": 2,
+  "solution": "Half-yearly rate = 10%, with 2 periods.\nAmount = P × 1.1² = 1.21P.\nP = 1331 ÷ 1.21 = 1100.",
+  "verified": "claude",
+  "note": "The question and option digits were garbled in the PDF; the numbers here are as printed."
+ },
+ {
+  "id": "tcs-nqt-14",
+  "topic": "Profit and loss",
+  "source": "TCS NQT Advanced (your PDF)",
+  "prompt": "A shopkeeper bought a lamp at Rs. 1200. The ratio of its cost price to marked price was 3:5. After two successive discounts of 30% and 18%, he made a profit or loss of x%. Find x.",
+  "options": [
+   "4 2/3 profit",
+   "4 2/3 loss",
+   "4 1/3 loss",
+   "4 1/3 profit"
+  ],
+  "answer": 2,
+  "solution": "Cost = 1200, so marked = 1200 × 5/3 = 2000.\nAfter discounts: 2000 × 0.70 × 0.82 = 1148.\nLoss = 1200 − 1148 = 52, and 52/1200 = 4 1/3 %.",
+  "verified": "claude",
+  "note": ""
+ }
+]

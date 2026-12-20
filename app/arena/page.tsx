@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BackPill } from "../ui";
-import { TOPICS, MIXED } from "@/lib/arena";
+import { TOPICS, MIXED, ADVANCED_INFO, usableAdvanced } from "@/lib/arena";
 import ArenaHome from "./arena-home";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function ArenaPage() {
         Aptitude drills with fresh questions every time, a timer, and the working
         for every answer. Your skill map is saved on this device only.
       </p>
-      <ArenaHome topics={topics} mixed={MIXED} />
+      <ArenaHome topics={topics} mixed={MIXED} advanced={{ ...ADVANCED_INFO, count: usableAdvanced().length }} />
     </main>
   );
 }

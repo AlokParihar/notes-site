@@ -12,7 +12,7 @@ type T = { slug: string; name: string; blurb: string };
 const LABEL = { new: "Not started", strong: "Strong", ok: "Getting there", weak: "Needs work" } as const;
 const COLOURS = ["var(--sage)", "var(--blue)", "var(--ochre)", "var(--mauve)", "var(--terra)", "var(--sage)"];
 
-export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) {
+export default function ArenaHome({ topics, mixed, advanced }: { topics: T[]; mixed: T; advanced: T & { count: number } }) {
   const attempts = useAttempts();
   const [confirming, setConfirming] = useState(false);
   const session = useSession();
@@ -45,6 +45,7 @@ export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) 
     const s = statsFor(attempts, t.slug);
     return { ...t, s, status: statusOf(s), colour: COLOURS[i % COLOURS.length] };
   });
+  const adv = statsFor(attempts, advanced.slug);
   const tried = rows.filter((r) => r.s);
   const weakest = tried.length ? [...tried].sort((a, b) => a.s!.accuracy - b.s!.accuracy)[0] : null;
   const next = rows.find((r) => !r.s);
@@ -149,6 +150,21 @@ export default function ArenaHome({ topics, mixed }: { topics: T[]; mixed: T }) 
           );
         })}
       </ul>
+
+      <Link
+        href={`/arena/${advanced.slug}`}
+        className="sticker mt-6 flex flex-col rounded-[20px] p-5 bg-[var(--bg-raised)] text-[var(--ink)] !border-[var(--rule-bright)]"
+        style={{ boxShadow: "6px 6px 0 var(--terra)" }}
+      >
+        <span className="text-xs font-bold tracking-widest text-[var(--terra)]">ADVANCED · REAL PAPERS</span>
+        <span className="mt-1 text-xl font-bold tracking-tight">{advanced.name}</span>
+        <span className="mt-1 text-sm text-[var(--ink-dim)]">
+          {advanced.blurb} {advanced.count} question{advanced.count === 1 ? "" : "s"} so far.
+        </span>
+        <span className="mt-3 text-xs text-[var(--ink-dim)]">
+          {adv ? `${adv.accuracy}% right · ~${adv.secPerQ}s per question · ${adv.attempts} drill${adv.attempts === 1 ? "" : "s"}` : "No drills yet"}
+        </span>
+      </Link>
 
       <p className="mt-6 text-xs text-[var(--label)]">
         Accuracy is over your last 5 drills in each topic. Strong is 80% or more, needs work is

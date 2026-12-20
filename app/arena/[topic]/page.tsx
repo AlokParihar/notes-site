@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BackPill } from "../../ui";
-import { TOPICS, MIXED, getTopic } from "@/lib/arena";
+import { TOPICS, MIXED, ADVANCED_INFO, getTopic } from "@/lib/arena";
 import DrillClient from "./drill-client";
 
 export function generateStaticParams() {
-  return [...TOPICS.map((t) => ({ topic: t.slug })), { topic: MIXED.slug }];
+  return [...TOPICS.map((t) => ({ topic: t.slug })), { topic: MIXED.slug }, { topic: ADVANCED_INFO.slug }];
 }
 
 function info(slug: string) {
-  return slug === MIXED.slug ? MIXED : getTopic(slug);
+  return slug === MIXED.slug ? MIXED : slug === ADVANCED_INFO.slug ? ADVANCED_INFO : getTopic(slug);
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }): Promise<Metadata> {
@@ -27,7 +27,7 @@ export default async function DrillPage({ params }: { params: Promise<{ topic: s
       <BackPill href="/arena">← Arena</BackPill>
       <h1 className="mt-6 text-3xl md:text-4xl font-bold tracking-tight text-[var(--ink)]">{t.name}</h1>
       <p className="mt-2 text-[var(--ink-dim)]">{t.blurb}</p>
-      <DrillClient slug={t.slug} names={Object.fromEntries(TOPICS.map((x) => [x.slug, x.name]))} />
+      <DrillClient slug={t.slug} names={Object.fromEntries([...TOPICS.map((x) => [x.slug, x.name]), [ADVANCED_INFO.slug, ADVANCED_INFO.name]])} />
     </main>
   );
 }
