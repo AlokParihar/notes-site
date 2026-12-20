@@ -58,7 +58,7 @@ export default function Leaderboard() {
       show: true,
       updated_at: new Date().toISOString(),
     });
-    setMsg(error ? "Could not join, please try again." : "You are on the board.");
+    setMsg(error ? `Could not join. Database says: ${error.message} (code ${error.code ?? "none"})` : "You are on the board.");
     if (!error) {
       setNick("");
       load();
