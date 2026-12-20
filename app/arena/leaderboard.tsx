@@ -74,7 +74,7 @@ export default function Leaderboard() {
   }
 
   return (
-    <div className="mt-8 rounded-[20px] border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-5">
+    <div className="rounded-[20px] border-2 border-[var(--rule-bright)] bg-[var(--bg-raised)] p-5">
       <p className="text-xs font-bold tracking-widest text-[var(--label)]">THIS WEEK&apos;S LEADERBOARD</p>
       <p className="mt-1 text-xs text-[var(--ink-dim)]">Top 10 by XP earned since Monday. Resets every week.</p>
       {rows === null ? (
