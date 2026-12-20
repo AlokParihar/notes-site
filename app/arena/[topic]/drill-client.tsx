@@ -218,6 +218,9 @@ export default function DrillClient({ slug, names }: { slug: string; names: Reco
             <button onClick={() => setResult(null)} className={`${btn} bg-[var(--bg-inset)] text-[var(--ink)] !border-[var(--rule-bright)]`}>
               Change settings
             </button>
+            <button onClick={() => share(right, n, result.reward?.streak ?? 0, names[slug] ?? "Aptitude")} className={`${btn} bg-[var(--sage)] text-[var(--on-color)]`}>
+              Share result
+            </button>
             <Link href="/arena" className={`${btn} bg-[var(--bg-inset)] text-[var(--ink)] !border-[var(--rule-bright)]`}>
               Back to Arena
             </Link>
@@ -324,6 +327,17 @@ export default function DrillClient({ slug, names }: { slug: string; names: Reco
       </div>
     </div>
   );
+}
+
+// Opens the phone's share sheet, or WhatsApp if there is none.
+function share(right: number, n: number, streak: number, topic: string) {
+  const link = `${window.location.origin}/arena`;
+  const text = `I scored ${right}/${n} in ${topic} on the Arena${streak > 1 ? ` (${streak}-day streak)` : ""}. Can you beat me? ${link}`;
+  if (navigator.share) {
+    navigator.share({ text }).catch(() => undefined);
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  }
 }
 
 function RewardCard({ reward }: { reward: Reward }) {

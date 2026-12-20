@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { getSupabase } from "@/lib/supabase";
 import { useSession } from "@/lib/use-session";
 import { CHANGE_EVENT, getAttemptsNow, mergeAttempts } from "@/lib/arena/store";
+import { summarise, weekStartOf, weekXp } from "@/lib/arena/rewards";
 
 // Renders nothing. When someone is signed in it:
 //  1. downloads their saved progress and merges it with this device's,
@@ -24,7 +25,13 @@ export default function AuthSync() {
     let cancelled = false;
 
     const push = async () => {
-      await sb.from("progress").upsert({ user_id: userId, attempts: getAttemptsNow(), updated_at: new Date().toISOString() });
+      const list = getAttemptsNow();
+      await sb.from("progress").upsert({ user_id: userId, attempts: list, updated_at: new Date().toISOString() });
+      // Keep the leaderboard row (if you joined) up to date. Does nothing if you have not joined.
+      await sb
+        .from("profiles")
+        .update({ xp: summarise(list).xp, week_start: weekStartOf(), week_xp: weekXp(list), updated_at: new Date().toISOString() })
+        .eq("user_id", userId);
     };
 
     (async () => {

@@ -114,3 +114,18 @@ export const BADGES: Badge[] = [
 export function earned(s: Summary): string[] {
   return BADGES.filter((b) => b.has(s)).map((b) => b.id);
 }
+
+// ---------- weekly leaderboard ----------
+
+// The Monday (UTC) that starts the current week, as "YYYY-MM-DD".
+export function weekStartOf(now = Date.now()): string {
+  const d = new Date(now);
+  const day = (d.getUTCDay() + 6) % 7; // Monday = 0
+  const monday = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day);
+  return new Date(monday).toISOString().slice(0, 10);
+}
+
+export function weekXp(list: Attempt[], now = Date.now()): number {
+  const start = Date.parse(weekStartOf(now) + "T00:00:00Z");
+  return list.filter((a) => a.t >= start).reduce((s, a) => s + xpOf(a), 0);
+}

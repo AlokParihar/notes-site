@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { accountsEnabled, getSupabase, signInWithGoogle } from "@/lib/supabase";
+import Leaderboard from "./leaderboard";
 import { useSession } from "@/lib/use-session";
 import { BADGES, DAILY_GOAL, summarise, earned } from "@/lib/arena/rewards";
 import { useAttempts, statsFor, statusOf, clearAttempts, exportCode, importCode, keepStorage } from "@/lib/arena/store";
@@ -170,6 +171,8 @@ export default function ArenaHome({ topics, mixed, advanced }: { topics: T[]; mi
         Accuracy is over your last 5 drills in each topic. Strong is 80% or more, needs work is
         under 60%.
       </p>
+      <Leaderboard />
+
       {accountsEnabled && (
         <div className="mt-8 rounded-[20px] border-2 border-[var(--ochre)] bg-[var(--bg-raised)] p-5">
           <p className="text-sm font-bold text-[var(--ink)]">Your account</p>
